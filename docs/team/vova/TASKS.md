@@ -11,4 +11,6 @@
 
 The [FND-01 revision](../../reviews/FND-01-reconciliation.md) implements the VOV-01 contract proposal and updates the Minecraft skeleton. Exact signatures await joint review. VOV-03 records the chosen Minecraft target and VOV-06 owns asset provenance.
 
+The [five-task review](../../reviews/VOV-five-task-review.md) records additional validation cases for VOV-01, VOV-04, VOV-05 and VOV-06. VOV-03 matches the installer metadata and awaits joint review.
+
 VOV-02 covers [Projects and Games](../unassigned/entries/2026-12-15-projects-and-games.md), [Dashboard and shared styles](../unassigned/entries/2026-12-15-dashboard-and-styles.md) and [the remaining five sections and UI checks](../unassigned/entries/2026-12-15-vov-02-sections.md).
