@@ -10,9 +10,9 @@ Priorities: **P0** launch-critical foundation, **P1** first MVP, **P2** fuller p
 
 ## Phase 1 — Launcher Foundation
 
-**Daniil:** Core composition/lifecycle, configuration/logging and SQLite provider/migration/backup/privacy decisions are complete. Project metadata use cases, SQLite persistence and migration tests are implemented; workspace binding and UI integration remain.
+**Daniil:** Core composition/lifecycle, configuration/logging and SQLite provider/migration/backup/privacy decisions are complete. Project metadata use cases, SQLite persistence and migration tests are implemented.
 
-**Vova:** Design system, page navigation, distinct Dashboard/Games/Projects views, search/add-game UX and project creation UI.
+**Vova:** Review Dashboard/Projects integration with persisted project data; continue design system, distinct Dashboard/Games/Projects views, search/add-game UX and project creation UI. Workspace binding is tracked separately.
 
 **Exit:** persisted create/list/update project flow; migration and use-case tests; UI loads real repository data and handles empty/error states; no hard-coded demo counts presented as live state.
 

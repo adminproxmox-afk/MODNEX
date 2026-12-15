@@ -9,4 +9,4 @@
 | DAN-05 | Threat-model workspace and agent permissions | P0 | TODO | DAN-01 | Threats, mitigations, residual risks and security review documented |
 | DAN-06 | Define provider run/session and event contract | P1 | BACKLOG | DAN-05, joint review | Provider lifecycle, cancellation, errors and redaction agreed |
 
-DAN-01 is complete as a contract review/merge milestone. DAN-02 through DAN-04 are complete; DAN-05 and DAN-06 remain open. The shared PROJ-01 task stays in progress until Vova-owned UI integration and workspace persistence are completed.
+DAN-01 is complete as a contract review/merge milestone. DAN-02 through DAN-04 are complete; DAN-05 and DAN-06 remain open. The shared PROJ-01 task is in review pending Vova's review of the Dashboard/Projects integration; workspace persistence is tracked separately.

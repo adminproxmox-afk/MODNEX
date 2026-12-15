@@ -1,6 +1,6 @@
 # MODARA · AI Modding Launcher
 
-An early desktop foundation for planning game mods with external AI tools. The current application is a **demonstration shell**: it has a dark Avalonia UI, navigation, seeded Minecraft/project content and a local brief-generation example. Startup loads validated local settings and reports startup errors in the UI. It does not connect to an agent, inspect a game installation, create a mod, build, or install anything.
+An early desktop foundation for planning game mods with external AI tools. The current application is a **demonstration shell**: it has a dark Avalonia UI, navigation, a demo Minecraft catalog entry, persistent project drafts, and a local brief-generation example. Startup loads validated local settings and reports startup errors in the UI. It does not connect to an agent, inspect a game installation, create a mod, build, or install anything.
 
 ## Run
 
@@ -11,7 +11,7 @@ dotnet restore src/Modnex.Launcher/Modnex.Launcher.csproj
 dotnet run --project src/Modnex.Launcher/Modnex.Launcher.csproj
 ```
 
-Use **Generate demo brief** to see an explicitly illustrative brief. The current Create project UI still adds an in-memory sample; the Core Project Manager persists project records in `%LOCALAPPDATA%\MODARA\modara.db` but is not yet wired to the UI. App settings are stored separately at `%LOCALAPPDATA%\MODARA\settings.json`.
+Use **Create mod project** to open Projects, where you can create a draft, select a saved project, edit its name/description, and refresh the persisted list. Records are stored at `%LOCALAPPDATA%\MODARA\modara.db`. Drafts currently use the illustrative Minecraft catalog key; workspace selection and project folder creation are not implemented. Use **Generate demo brief** to see an explicitly illustrative AI brief. App settings are stored separately at `%LOCALAPPDATA%\MODARA\settings.json`.
 
 ## Repository
 
@@ -21,7 +21,7 @@ Use **Generate demo brief** to see an explicitly illustrative brief. The current
 
 ## Status
 
-The app currently has one shell view; the sidebar changes the active section label and provides initial navigation affordances. The reviewed Core/Game/Workspace/AI/Pipeline contracts and most of the SQLite schema remain preparation. Persistent project metadata use cases and SQLite migrations exist, but the UI still displays demo project rows. Provider integrations, game discovery, agent execution, workspace enforcement, build/test/install pipelines, settings editing and localization are future work. Eleven automated tests cover settings and project persistence/migration. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
+The app currently has one shell view; the sidebar changes the active section label and provides initial navigation affordances. The Dashboard and Projects page load persisted project records and support create/list/update. The reviewed Core/Game/Workspace/AI/Pipeline contracts and most of the SQLite schema remain preparation. Provider integrations, game discovery, workspace binding, project folder creation, agent execution, build/test/install pipelines, settings editing and localization are future work. Thirteen automated tests cover settings, project persistence/migration and view-model behavior. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
 
 ## Development
 

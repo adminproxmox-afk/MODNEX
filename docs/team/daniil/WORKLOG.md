@@ -46,3 +46,10 @@
 - Record: [DAN-04 Project Manager](entries/2026-12-15-dan04-project-manager.md).
 - Result: transactional SQLite migrations, persistent project use cases/repository, startup wiring, and failure/rollback tests. UI remains on demo data pending Vova-owned integration.
 - Checks: solution build has 0 warnings/errors; all 11 tests pass; `git diff --check` succeeds.
+
+## 2026-12-15 — PROJ-01 Dashboard/Projects integration
+
+- Task owner: Daniil (confirmed in chat); UI integration edits prepared in assistant session, not attributed as human-authored.
+- Record: [PROJ-01 UI integration](entries/2026-12-15-proj01-ui-integration.md).
+- Result: Dashboard and Projects page now load saved records and support create, edit and refresh. Shared task is in review pending Vova's review of cross-owner UI changes.
+- Checks: solution build has 0 warnings/errors; all 13 tests pass; `git diff --check` succeeds.

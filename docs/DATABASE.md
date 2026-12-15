@@ -1,6 +1,6 @@
 # Local database
 
-The application uses `Microsoft.Data.Sqlite` 10.0.16 for its .NET 10 target. Project metadata now has an application-owned SQLite database and migration runner; the UI still displays sample project data until Vova wires it to the Project Manager. Other schema entities remain proposals. [schema-draft.sql](data/schema-draft.sql) is not executed by the app.
+The application uses `Microsoft.Data.Sqlite` 10.0.16 for its .NET 10 target. Project metadata now has an application-owned SQLite database and migration runner; the Dashboard and Projects page use the Project Manager. Other schema entities remain proposals. [schema-draft.sql](data/schema-draft.sql) is not executed by the app.
 
 ## Proposed entities
 

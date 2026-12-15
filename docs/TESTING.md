@@ -1,6 +1,6 @@
 # Testing strategy
 
-The foundation includes `tests/Modnex.Launcher.Tests`, covering settings validation/JSON behavior, project create/list/get/update, duplicate and invalid input, status transitions, storage errors, migration rollback and backup integrity. Run with `.NET 10 SDK`: `dotnet test --solution Modnex.slnx`. The root `global.json` selects Microsoft.Testing.Platform for `dotnet test`.
+The foundation includes `tests/Modnex.Launcher.Tests`, covering settings validation/JSON behavior, project create/list/get/update, duplicate and invalid input, status transitions, storage errors, migration rollback and backup integrity, plus Dashboard/Projects view-model loading, create/update, empty and error states. Run with `.NET 10 SDK`: `dotnet test --solution Modnex.slnx`. The root `global.json` selects Microsoft.Testing.Platform for `dotnet test`.
 
 ## Planned layers
 
