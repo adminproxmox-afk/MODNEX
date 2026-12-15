@@ -1,0 +1,93 @@
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+import java.util.jar.JarFile
+
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+group = 'modara.sample'
+version = mod_version
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    runs {
+        client {
+            workingDirectory project.file('run')
+            mods {
+                modara_sample {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+tasks.named('processResources') {
+    def metadata = [minecraft_version: minecraft_version, forge_version: forge_version, mod_version: mod_version]
+    inputs.properties metadata
+    filesMatching('META-INF/mods.toml') {
+        expand metadata
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar') {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    finalizedBy 'reobfJar'
+}
+
+tasks.register('verifyMod') {
+    group = 'verification'
+    description = 'Inspect the remapped sample JAR and report its SHA-256.'
+    dependsOn 'reobfJar'
+    def archive = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    def report = layout.buildDirectory.file('reports/modara/artifact.json')
+    inputs.file(archive)
+    outputs.file(report)
+    doLast {
+        def jarFile = archive.get().asFile
+        def output = report.get().asFile
+        output.delete()
+        new JarFile(jarFile).withCloseable { jar ->
+            ['modara/sample/ModaraSample.class', 'modara/sample/ModaraSample$ClientEvents.class',
+             'META-INF/mods.toml', 'pack.mcmeta'].each { path ->
+                if (!jar.getEntry(path)?.size) {
+                    throw new GradleException("Missing or empty JAR entry: ${path}")
+                }
+            }
+            def metadata = jar.getInputStream(jar.getEntry('META-INF/mods.toml')).getText('UTF-8')
+            def lines = metadata.readLines()
+            def required = ['modId="modara_sample"', 'clientSideOnly=true', "version=\"${mod_version}\"",
+                            "versionRange=\"[${minecraft_version}]\"", "versionRange=\"[${forge_version}]\""]
+            required.each { field ->
+                if (!lines.contains(field.toString())) {
+                    throw new GradleException("Missing expected mods.toml field: ${field}")
+                }
+            }
+            if (metadata.contains('${')) {
+                throw new GradleException('Unresolved placeholder in mods.toml')
+            }
+        }
+        def hash = MessageDigest.getInstance('SHA-256').digest(jarFile.bytes).encodeHex().toString()
+        def artifact = [kind: 'jar', relativePath: relativePath(jarFile), sha256: hash,
+                        sizeBytes: jarFile.length(), minecraftVersion: minecraft_version, forgeVersion: forge_version]
+        output.parentFile.mkdirs()
+        output.setText(JsonOutput.prettyPrint(JsonOutput.toJson(artifact)) + '\n', 'UTF-8')
+        logger.lifecycle("${artifact.relativePath} SHA-256 ${hash}")
+    }
+}
+
+tasks.named('check') {
+    dependsOn 'verifyMod'
+}

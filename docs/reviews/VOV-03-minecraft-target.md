@@ -31,10 +31,10 @@ Keep the project workspace separate from the game root. Installation needs a ver
 
 ## Compatibility evidence
 
-- The official MDK pins Minecraft 1.20.1, Forge 47.4.28, official mappings 1.20.1, Java 17 and Gradle wrapper 8.8. Its ForgeGradle selector is `[6.0,6.2)`. VOV-04 should record the exact resolved plugin and wrapper checksum for repeatable builds. [Forge MDK](https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-mdk.zip) · [Forge development prerequisites](https://docs.minecraftforge.net/en/1.20.1/gettingstarted/)
+- The official MDK pins Minecraft 1.20.1, Forge 47.4.28, official mappings 1.20.1, Java 17 and Gradle wrapper 8.8. Its ForgeGradle selector is `[6.0,6.2)`. The [VOV-04 fixture](../../fixtures/forge-1.20.1/README.md) pins ForgeGradle 6.0.54 and records the wrapper checksums. [Forge MDK](https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-mdk.zip) · [Forge development prerequisites](https://docs.minecraftforge.net/en/1.20.1/gettingstarted/)
 - The downloaded MDK, installer and JavaFML library matched their Maven SHA-1 sidecars. The MDK SHA-256 was `3a738a7511df78e9aa45333cc53b9c31f6f1c2984e7af8c510157535153c8906`. The installer was inspected as an archive only.
 - A temporary independent probe compiled an original `@Mod` entry point with `javac -proc:none --release 17` against `net.minecraftforge:javafmllanguage:1.20.1-47.4.28`. The JAR contained class version 61, matching mod ID in the annotation and `META-INF/mods.toml`, and `pack.mcmeta`. This establishes JavaFML compilation and packaging only. [Forge JavaFML library](https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.20.1-47.4.28/javafmllanguage-1.20.1-47.4.28.jar)
 
 ## Verification still required
 
-For GAME-01, review the exact Forge pin and client layout together. For VOV-04, reproduce a full ForgeGradle build in a clean workspace, inspect the output JAR, record its hash and validate loading in an isolated client. Collect separate evidence for tests, installation and rollback before enabling any corresponding operation.
+For GAME-01, review the exact Forge pin and client layout together. The [VOV-04 build record](../team/unassigned/entries/2026-12-15-vov-04-forge-fixture.md) covers packaging and reproducibility. Validate loading of that JAR in an isolated client and collect separate evidence for tests, installation and rollback before enabling any corresponding operation.

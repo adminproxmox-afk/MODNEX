@@ -1,5 +1,11 @@
 # Unassigned coordination work log
 
+## 2026-12-15 — Reproducible Forge sample
+
+- Author: unconfirmed.
+- Record: [VOV-04 build and archive checks](entries/2026-12-15-vov-04-forge-fixture.md).
+- VOV-04 and MOD-01 in REVIEW. Two clean source directories yielded the same JAR. Client verification remains open.
+
 ## 2026-12-15 — Minecraft Java and Forge target
 
 - Author: unconfirmed.

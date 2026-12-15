@@ -14,6 +14,6 @@ Statuses: BACKLOG, TODO, IN PROGRESS, REVIEW, DONE, BLOCKED. Priority: P0 launch
 | GAME-01 | [Review Minecraft Java 1.20.1 and Forge target](reviews/VOV-03-minecraft-target.md) | P0 | REVIEW | Vova + Daniil | Selected product target | Agree on pinned Forge build, client layout and compatibility evidence |
 | WORK-01 | Define workspace roots, path policy, and recovery | P1 | BACKLOG | Daniil | SECURITY review | Safe path tests and user-controlled root behavior documented |
 | AI-01 | Select first provider protocol and permissions | P1 | BACKLOG | Daniil | SECURITY review, FND-01 | Availability, cancellation, events and secret handling decided |
-| MOD-01 | Define build/test/install lifecycle against chosen loader | P1 | BLOCKED | Vova | GAME-01 | Reproducible project fixture and acceptance criteria documented |
+| MOD-01 | [Define Forge build/test/install lifecycle](MOD_PIPELINE.md#mod-01--forge-fixture) | P1 | REVIEW | Vova | GAME-01 | Reproducible project fixture and acceptance criteria documented |
 
 The task board reflects planning, not proof of completion. Prior work is unassigned pending human confirmation.
