@@ -53,3 +53,10 @@
 - Record: [PROJ-01 UI integration](entries/2026-12-15-proj01-ui-integration.md).
 - Result: Dashboard and Projects page now load saved records and support create, edit and refresh. Shared task is in review pending Vova's review of cross-owner UI changes.
 - Checks: solution build has 0 warnings/errors; all 13 tests pass; `git diff --check` succeeds.
+
+## 2026-12-15 — DAN-05 workspace and agent threat model
+
+- Task owner: Daniil (confirmed in chat); threat model prepared in assistant session and not attributed as human-authored.
+- Record: [DAN-05 threat model](entries/2026-12-15-dan05-workspace-agent-threat-model.md).
+- Result: documented trust boundaries, threats, required mitigations, residual risks and staged release gates. Status is REVIEW pending joint review; no runtime controls were implemented.
+- Checks: documentation links and diff reviewed; `git diff --check` result recorded in the task entry. No build or tests run for this documentation-only task.
