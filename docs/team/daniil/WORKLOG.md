@@ -58,12 +58,31 @@
 
 - Task owner: Daniil (confirmed in chat); threat model prepared in assistant session and not attributed as human-authored.
 - Record: [DAN-05 threat model](entries/2026-12-15-dan05-workspace-agent-threat-model.md).
-- Result: documented trust boundaries, threats, required mitigations, residual risks and staged release gates. Status is REVIEW pending joint review; no runtime controls were implemented.
+- Result: documented trust boundaries, threats, required mitigations, residual risks and staged release gates. Joint design approval was later confirmed by Daniil in chat; no runtime controls were implemented.
 - Checks: documentation links and diff reviewed; `git diff --check` result recorded in the task entry. No build or tests run for this documentation-only task.
 
 ## 2026-12-15 — DAN-06 provider run/session contract
 
 - Task owner: Daniil (confirmed in chat); contract and documentation edits prepared in assistant session, not attributed as human-authored.
 - Record: [DAN-06 run/session contract](entries/2026-12-15-dan06-agent-run-session.md).
-- Result: defined ordered one-shot events, terminal result authority, cooperative cancellation, typed failures and redaction rules. Resume is deferred; durable redacted event/run storage gates production providers. Status is REVIEW pending joint review.
+- Result: defined ordered one-shot events, terminal result authority, cooperative cancellation, typed failures and redaction rules. Joint approval was later confirmed by Daniil in chat. Resume is deferred; durable redacted event/run storage gates production providers.
 - Checks: solution build and schema draft validation are recorded in the task entry. No tests run.
+
+## 2026-12-15 — WORK-01 workspace path and recovery policy
+
+- Task owner: Daniil (confirmed in chat); proposal prepared in assistant session, not attributed as human-authored.
+- Record: [WORK-01 path policy](entries/2026-12-15-work01-workspace-path-policy.md).
+- Result: documented user-selected local roots, denied path classes, reparse-point/race boundary, staged writes/quarantined deletes, recovery behavior and a Windows denial/recovery test matrix. Status is DONE as an approved design; runtime enforcement remains future work.
+- Checks: documentation link/diff check recorded in the task entry. No runtime changes, build or tests for this documentation-only proposal.
+
+### Joint design approval
+
+- On 2026-12-15 Daniil confirmed in chat that he and Vova approve DAN-05, DAN-06 and WORK-01 design proposals.
+- Task statuses were moved to DONE for the threat model, session contract and workspace policy design. This does not claim runtime security enforcement, provider persistence, workspace IO, recovery UI or Windows integration tests exist.
+
+## 2026-12-15 — Code readability pass
+
+- Requested by Daniil; edits prepared in assistant session and not attributed as human-authored.
+- Record: [Code readability pass](entries/2026-12-15-code-readability-pass.md).
+- Result: applied `dotnet format` to the solution's C# sources/tests. Only whitespace and line layout changed; behavior and product scope were not changed.
+- Checks: `dotnet test --solution Modnex.slnx --no-restore` passed all 13 tests; `dotnet format Modnex.slnx --verify-no-changes --no-restore` passed; `git diff --check` passed (line-ending conversion warnings only).

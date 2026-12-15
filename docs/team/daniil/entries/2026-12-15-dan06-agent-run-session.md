@@ -2,7 +2,7 @@
 
 - Date: 2026-12-15
 - Task owner: Daniil, confirmed in chat.
-- Status: REVIEW; joint review is pending.
+- Status: DONE for the jointly reviewed contract; runtime implementation remains open.
 - Authorship: contract and documentation prepared in the assistant session; no human authorship is claimed for these edits.
 
 ## Decisions and changes
@@ -17,7 +17,7 @@ Updated the shared C# contract, AI module/integration docs, and SQLite schema dr
 
 ## Review and checks
 
-- Joint review is pending because this is a shared provider/session contract.
+- On 2026-12-15 Daniil confirmed joint approval with Vova in chat.
 - `dotnet build Modnex.slnx --no-restore`: passed, 0 warnings and 0 errors.
 - SQLite schema draft: applied successfully to an in-memory SQLite database using Python `sqlite3`.
 - `git diff --check`: passed (Git emitted only line-ending conversion warnings for edited files).
@@ -25,5 +25,4 @@ Updated the shared C# contract, AI module/integration docs, and SQLite schema dr
 
 ## Remaining work
 
-- Joint reviewers confirm event ordering/terminal semantics, cancellation behavior, error taxonomy and persistence gate.
 - Implement persistence, redaction, retention and denial/failure/cancellation tests before enabling a production provider.

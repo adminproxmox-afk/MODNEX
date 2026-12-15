@@ -2,7 +2,7 @@
 
 - Date: 2026-12-15
 - Task owner: Daniil, confirmed in chat.
-- Status: REVIEW; joint review is pending.
+- Status: DONE for the reviewed design; runtime security release gates remain unmet.
 - Authorship: documentation prepared in the assistant session; no human authorship is claimed for these edits.
 
 ## Result
@@ -13,11 +13,10 @@ The model explicitly states that the current launcher has no agent provider, wor
 
 ## Review and checks
 
-- DAN-05 moved to REVIEW, pending Vova's review of game/install and UI boundary impacts and Daniil's security review.
+- On 2026-12-15 Daniil confirmed joint approval with Vova in chat. The design review is complete; this is not a runtime security sign-off.
 - `git diff --check`: passed (Git emitted only line-ending conversion warnings for edited Markdown files).
 - No build or tests run: this task changes documentation only.
 
 ## Remaining work
 
-- Joint reviewers resolve the documented policy questions, especially Windows reparse-point handling, process isolation and provider network access.
 - Implement and verify controls and denial-path tests before enabling any corresponding execution capability.

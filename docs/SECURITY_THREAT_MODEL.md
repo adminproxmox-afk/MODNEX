@@ -1,6 +1,6 @@
 # DAN-05 — Workspace and agent permissions threat model
 
-- Status: prepared for joint review; **not a security sign-off**
+- Status: design reviewed and accepted by Daniil, who confirmed Vova's joint approval in chat; **runtime security gates remain unmet**
 - Date: 2026-12-15
 - Owner: Daniil (task owner confirmed); workspace/game UX and installation boundary require Vova review
 - Scope: local Windows desktop launcher, user-selected project workspace, AI provider data flow, future tool execution, and separate game-installation discovery/install paths
@@ -105,18 +105,22 @@ These are proposed defaults for implementation review, not controls already pres
 
 The test cases in VOV-01 and DAN-01 remain acceptance requirements. Add actual Windows integration tests against disposable temporary directories and reparse points; mocks alone do not validate filesystem race behavior.
 
-## Residual risks and decisions requiring review
+## Accepted residual risks and capability gates
 
 - Prompt injection is an inherent model/data-flow risk. The design can bound authority and data exposure but cannot guarantee the model will obey instructions.
 - Running a process with the normal user token exposes all data and services that user can access. A child process and a restricted working directory are not a sandbox.
 - A malicious process already running as the same user can modify local database, backup, skills, workspace and journal. This product does not promise tamper-proof local audit.
 - OS vulnerabilities, malicious kernel drivers, privileged malware, physical access, and provider-side data retention/breach are outside the launcher's ability to fully mitigate.
-- Decide whether the MVP rejects all UNC/network workspace roots; default recommendation is reject until network policy and identity semantics are designed.
-- Decide exact Windows reparse-point policy and handle-based IO mechanism before Workspace Manager implementation. Canonical string checks alone do not close TOCTOU races.
-- Decide whether Workspace Manager owns IO or a separate Tool Executor calls into a restricted filesystem service; either way, one component must atomically re-resolve authority and perform IO.
-- Select and verify the process-isolation model, provider egress policy, secret-store mechanism, event/log retention defaults, and archive extraction limits before enabling the corresponding capability.
+The approved MVP decisions are:
 
-**Review required:** Daniil reviews Core/security controls; Vova reviews UI consent, selected installation scope, build/install, and rollback flows. This draft does not mark the security release gate passed.
+- Reject UNC and mapped network workspace roots; accept explicitly selected local fixed/removable volumes only.
+- Refuse reparse-point traversal and fail closed unless implementation proves a handle-bound path walk for the supported Windows/filesystem matrix. Canonical string checks alone are insufficient.
+- Workspace Manager owns and mediates file IO; a Tool Executor may call it but cannot bypass its checks.
+- Keep process/build execution disabled until a separate isolation design and G3 evidence are accepted. Permit only the configured provider transport; deny arbitrary network tools by default.
+- Store provider credentials only in OS-protected storage. No credentials or provider authentication are implemented yet.
+- Treat run/event retention and archive extraction limits as implementation gates. Do not enable durable production provider runs until a retention schedule/quota is documented; do not enable archive extraction until count/size/depth limits and traversal defenses are tested.
+
+The [WORK-01 workspace path/recovery policy](WORKSPACE_PATH_POLICY.md) records the approved local-root, reparse-point, identity-binding, staging, quarantine, recovery, and retention defaults. Daniil confirmed joint approval with Vova in chat. This approves the design direction; it does not pass runtime security release gates G0-G4 or claim the controls are implemented.
 
 ## References
 

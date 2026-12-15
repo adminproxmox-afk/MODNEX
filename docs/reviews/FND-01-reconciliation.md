@@ -22,8 +22,8 @@
 
 These no longer block the contract-review task; they are assigned to later work:
 
-- **DAN-05 / WORK-01:** threat model, Windows reparse-point/path policy, approval defaults, digest verification and recovery. Current interfaces do not enforce security.
-- **DAN-03 / DAN-06:** SQLite provider/migrations, operation/run/event persistence, retention and any future resume behavior. SQL is a schema draft only.
+- **DAN-05 / WORK-01:** [threat model](../SECURITY_THREAT_MODEL.md) and [workspace path/recovery policy](../WORKSPACE_PATH_POLICY.md) were jointly approved as design by Daniil (approval relayed in chat on 2026-12-15). Windows reparse-point/path enforcement, approval defaults and digest verification remain future implementation gates; current interfaces do not enforce security.
+- **DAN-06:** run/event persistence, retention implementation and any future resume behavior remain deferred; the session contract is approved, but the SQL is still a schema draft only.
 - **VOV-03:** first Minecraft edition/version/loader/installation layout. No target is assumed by these contracts.
 - **VOV-04 / VOV-05:** real adapter, reproducible project fixture, and integration of exact capability evidence into build/test/install.
 - **VOV-06:** full asset source/license/transformation provenance.

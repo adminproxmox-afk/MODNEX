@@ -71,8 +71,8 @@ All types are in `src/Modnex.Launcher/Core/Contracts/`:
 
 - VOV-03: choose the first Minecraft edition, game version, loader and installation layout.
 - DAN-02/DAN-03: startup/configuration/logging and SQLite decisions are recorded. DAN-04 implements project metadata persistence. Dashboard/Projects integration is in joint review; workspace persistence remains future work.
-- DAN-05: [threat model prepared for joint review](SECURITY_THREAT_MODEL.md); approval policy defaults, Windows path/reparse-point behavior and isolation remain implementation gates. No enforcement exists yet.
-- DAN-06: contract decisions recorded in [AI Agents](AI_AGENTS.md); implementation of durable redacted run/event persistence, retention and tests remains open. Resume is deferred.
+- DAN-05: [threat model reviewed and jointly approved as design](SECURITY_THREAT_MODEL.md); runtime approval, path, isolation and recovery controls remain release gates. No enforcement exists yet.
+- DAN-06: [run/session contract](AI_AGENTS.md) jointly approved; durable redacted run/event persistence, retention and tests remain implementation work. Resume is deferred.
 - VOV-04/VOV-05: implement a real adapter and reproducible pipeline fixture, then test the verification cases in the owner reviews.
 - VOV-06: define full asset license/provenance model; intentionally excluded from this contract slice.
 

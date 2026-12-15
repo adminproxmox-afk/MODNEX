@@ -59,9 +59,14 @@ public partial class MainViewModel : ViewModelBase
     public bool IsDocumentation => CurrentPage == "Documentation";
     public string PageDescription => CurrentPage switch
     {
-        "Games" => "Your game library", "Projects" => "Saved mod projects and workspaces", "AI Studio" => "Turn a mod idea into an agent-ready brief",
-        "AI Agents" => "Provider integrations are not connected yet", "Skills" => "Specialized knowledge catalog", "Settings" => "Launcher preferences",
-        "Documentation" => "Project guide and implementation status", _ => "Your modding workspace at a glance"
+        "Games" => "Your game library",
+        "Projects" => "Saved mod projects and workspaces",
+        "AI Studio" => "Turn a mod idea into an agent-ready brief",
+        "AI Agents" => "Provider integrations are not connected yet",
+        "Skills" => "Specialized knowledge catalog",
+        "Settings" => "Launcher preferences",
+        "Documentation" => "Project guide and implementation status",
+        _ => "Your modding workspace at a glance"
     };
 
     partial void OnCurrentPageChanged(string value)
@@ -246,7 +251,8 @@ public partial class MainViewModel : ViewModelBase
         }
     }
 
-    [RelayCommand] private void GenerateBrief()
+    [RelayCommand]
+    private void GenerateBrief()
     {
         var idea = string.IsNullOrWhiteSpace(Prompt) ? "(no idea provided)" : Prompt.Trim();
         TaskBrief = $"DEMO BRIEF · Minecraft\n\nGoal\n{idea}\n\nScope\n• Define armor set concept and item attributes\n• Identify target loader and game version before implementation\n• Document assets, recipes, balance and validation needs\n\nConstraints\nNo game adapter or agent provider is connected. This brief is illustrative; no files or Minecraft mod are produced.\n\nSelected provider\nCodex · unavailable (integration in development)";

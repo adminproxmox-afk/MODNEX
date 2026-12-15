@@ -87,8 +87,11 @@ public sealed class MainViewModelTests
             var index = _projects.FindIndex(project => project.Id == projectId);
             var updated = _projects[index] with
             {
-                Name = request.Name.Trim(), Description = request.Description.Trim(), Target = request.Target,
-                WorkspaceId = request.WorkspaceId, UpdatedAt = DateTimeOffset.UtcNow
+                Name = request.Name.Trim(),
+                Description = request.Description.Trim(),
+                Target = request.Target,
+                WorkspaceId = request.WorkspaceId,
+                UpdatedAt = DateTimeOffset.UtcNow
             };
             _projects[index] = updated;
             return Task.FromResult(updated);

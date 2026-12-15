@@ -6,7 +6,10 @@
 | DAN-02 | Decide startup, configuration and logging composition | P0 | DONE | DAN-01 | ADR states options, chosen implementation point and failure behavior |
 | DAN-03 | Select SQLite package and migration strategy | P0 | DONE | DAN-02 | Package/version, schema migration, backup and privacy decision accepted |
 | DAN-04 | Implement persistent Project Manager | P1 | DONE | DAN-03, workspace decisions | Use cases, repository and tests meet docs/TASKS acceptance criteria |
-| DAN-05 | Threat-model workspace and agent permissions | P0 | REVIEW | DAN-01 | Threats, mitigations, residual risks and security review documented |
-| DAN-06 | Define provider run/session and event contract | P1 | REVIEW | DAN-05, joint review | Provider lifecycle, cancellation, errors and redaction agreed |
+| DAN-05 | Threat-model workspace and agent permissions | P0 | DONE | DAN-01 | Threats, mitigations, residual risks and security review documented |
+| DAN-06 | Define provider run/session and event contract | P1 | DONE | DAN-05, joint review | Provider lifecycle, cancellation, errors and redaction agreed |
+| WORK-01 | Define workspace roots, path policy, and recovery | P1 | DONE | SECURITY review (DAN-05) | Safe path test matrix and user-controlled root behavior documented |
 
-DAN-01 is complete as a contract review/merge milestone. DAN-02 through DAN-04 are complete; DAN-05 threat model and DAN-06 run/session contract are prepared and pending joint review. Durable run/event persistence is still required before production provider execution. The shared PROJ-01 task is in review pending Vova's review of the Dashboard/Projects integration; workspace persistence is tracked separately.
+DAN-01 through DAN-06 and WORK-01 design tasks are complete. Daniil confirmed in chat on 2026-12-15 that he and Vova approve the DAN-05/DAN-06/WORK-01 design direction. Runtime security controls, workspace service, provider persistence and Windows integration tests remain follow-on implementation gates. The shared PROJ-01 task remains in review pending Vova's review of Dashboard/Projects integration.
+
+Code readability pass requested by Daniil on 2026-12-15: DONE. Applied repository C# formatting to existing source/tests; no new product task or behavior change was introduced.
