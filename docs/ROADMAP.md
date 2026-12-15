@@ -2,11 +2,11 @@
 
 Priorities: **P0** launch-critical foundation, **P1** first MVP, **P2** fuller product, **P3** future. Statuses use BACKLOG/TODO/IN PROGRESS/REVIEW/DONE/BLOCKED. Phases are gates, not dated promises. A placeholder is never a completion criterion.
 
-## Phase 0 — Foundation (current)
+## Phase 0 — Foundation (contract milestone complete)
 
-**Joint:** inspect existing repo/UI/stack, agree ownership, document modules and workflow, review contract drafts, settle integration questions, define first game target. Current state is the shell plus docs/contract drafts; contracts still need review.
+**Joint:** inspect existing repo/UI/stack, agree ownership, document modules and workflow, review and approve the cross-module contract direction. The reviewed DTOs and integration/schema drafts now build. The first game target remains open under VOV-03 and is a blocker for game-specific work, not for Core composition work.
 
-**Exit:** both owners review public contracts; each module has acceptance criteria; open questions blocking implementation are assigned; build is clean.
+**Exit:** contract review is complete; deferred work has owners/milestones; clean build. Real integrations and automated behavior tests are not part of this contract milestone.
 
 ## Phase 1 — Launcher Foundation
 

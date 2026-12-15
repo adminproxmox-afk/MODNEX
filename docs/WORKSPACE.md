@@ -1,7 +1,7 @@
 # Workspace management
 
-The current shell uses in-memory sample project names and creates no folders. A future Workspace Manager owns explicit project roots, safe path resolution, manifests, artifact indexing, and cleanup policy.
+The current shell uses in-memory sample project names and creates no folders. The approved contract direction now uses optional `WorkspaceId` on draft projects and requires a valid binding for execution. `IWorkspaceManager.BindAsync` accepts a user-selected folder, keeps the canonical root locally, and returns a stable ID plus display-only path. `GetBindingAsync` reports if the root has become unavailable.
 
-Ask the user to choose a root. Keep generated artifacts under a project-specific directory and pass agents the minimum required paths. Reject traversal, links escaping the root, device paths, and ambiguous relative paths. Track file changes and hashes so users can inspect diffs. Never overwrite existing files without a reviewable plan and backup. Workspace deletion must not silently delete arbitrary user-selected source content.
+File operations use `WorkspaceFileOperationRequest`, carrying operation/project/workspace/run IDs, an operation kind, and a relative path. The Workspace Manager must resolve and validate the binding while performing the requested IO. A separate path-allowed check is not authorization. Write/delete operations use an operation-bound `ApprovalGrant` verified against exact arguments and expiry. The current contract defines no concrete file service or policy implementation.
 
-Per-run context should contain the selected game/version, approved task brief, allowed files/tools, skills with provenance, and run ID. Define storage limits, cleanup/retention, export, and crash recovery before real execution.
+The agent receives a workspace ID, never the machine's absolute path in its brief. The manager validates the approved snapshot and workspace binding before a run. Game installation selection is separate and passed to adapters only as a scoped read-only directory object. Define storage limits, cleanup/retention, export, and crash recovery before real execution.

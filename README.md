@@ -21,7 +21,7 @@ Use **Generate demo brief** to see an explicitly illustrative brief. Create proj
 
 ## Status
 
-The app currently has one shell view; the sidebar changes the active section label and provides initial navigation affordances. Data is in memory. SQLite, provider integrations, game adapters, agent execution, workspace isolation, build/test/install pipelines, localization, and automated tests are future work. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
+The app currently has one shell view; the sidebar changes the active section label and provides initial navigation affordances. The reviewed Core/Game/Workspace/AI/Pipeline contracts and SQLite schema draft are preparation only. Data is in memory. SQLite, provider integrations, game discovery, agent execution, workspace enforcement, build/test/install pipelines, localization, and automated C# tests are future work. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
 
 ## Development
 

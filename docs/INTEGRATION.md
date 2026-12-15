@@ -1,6 +1,10 @@
 # Integration and shared contracts
 
-## Data flow
+## Current implementation status
+
+The contracts below are the jointly approved foundation shape, based on the two owner reviews and Daniil's report that Vova confirmed them. The repository contains DTOs/interfaces and a nonfunctional Minecraft adapter skeleton only. It does **not** contain workspace storage/execution, provider execution, approval enforcement, SQLite persistence, game discovery or mod build/install behavior.
+
+## Target flow
 
 ```mermaid
 sequenceDiagram
@@ -10,42 +14,65 @@ sequenceDiagram
     participant WS as Workspace Manager
     participant PE as Prompt Engine
     participant AM as AI Agent Manager
-    participant Agent
-    participant GA as Game Adapter / Tools
+    participant Agent as Provider
+    participant Sec as Security / Tool Executor
+    participant GA as Game Adapter
     participant MP as Mod Pipeline
-    User->>UI: Select project, game, idea, provider
-    UI->>PM: Create/load project
-    PM-->>UI: ModProject (identity, game key, status)
-    UI->>WS: Prepare approved workspace
-    WS-->>UI: WorkspaceContext (root + allowed relative paths)
-    UI->>PE: User idea + verified game/skills context
-    PE-->>UI: TaskBrief preview + open questions
-    User->>UI: Approve brief and permissions
-    UI->>AM: AgentRunRequest
-    AM->>Agent: Provider-specific run (future)
-    Agent-->>GA: Structured tool requests (future; policy checked)
-    GA-->>Agent: Capability/action results
-    Agent-->>AM: Events and artifact references
-    AM-->>UI: Run events/status
-    UI->>MP: Explicit build/test/install request
-    MP-->>UI: PipelineResult + diagnostics/artifacts
+    User->>UI: Create/edit project, choose target
+    UI->>WS: Bind explicitly selected workspace folder (optional for draft)
+    WS-->>UI: WorkspaceId + local display path
+    UI->>PM: Create/update project metadata
+    PM-->>UI: ModProject with GameTarget and optional WorkspaceId
+    UI->>GA: Query capability for exact GameTarget + operation
+    GA-->>UI: Versioned GameCapabilities evidence
+    UI->>PE: Idea + target + verified capability evidence + resolved skills
+    PE-->>UI: Editable TaskBrief draft + blocking questions
+    User->>UI: Approve immutable brief/context revision
+    UI->>AM: AgentRunRequest with WorkspaceId + snapshot
+    AM->>Agent: Create run id and execute approved snapshot
+    Agent-->>AM: Untrusted typed events and optional ProviderToolCall
+    AM->>Sec: Validate tool schema, assign operation ID/scope and calculate digest
+    Sec->>User: Request operation-specific approval where policy requires
+    User-->>Sec: Approve/deny exact request
+    Sec->>WS: Mediate workspace file action within operation boundary
+    Sec-->>AM: Tool outcome; journal operation
+    UI->>MP: Explicit Build, Test or Install operation
+    MP-->>UI: PipelineResult and stage-specific evidence
 ```
 
-This is the target sequence; current code does not execute it. Security/approval policy must mediate filesystem, process, network and install actions even when initiated by an agent.
+The user-selected project workspace and discovered game installation are separate. Discovery is limited to a scoped, read-only folder selected by the user; its result never authorizes an install. Build/Test/Install require a current capability report for the exact target and operation.
 
 ## Shared payloads
 
-The first C# draft lives under `Core.Contracts`: `ModProject`/`CreateProjectRequest`, `WorkspaceContext`, `PromptContext`/`TaskBrief`, `AgentRunRequest`/`AgentEvent`, `GameCapabilities`, `ModBuildRequest`/`PipelineResult`, `ApprovalRequest` and asset descriptors. `Guid` identifiers and `CancellationToken` on async APIs are used consistently. Workspace paths should be treated as sensitive and relative artifact paths should be preferred.
+All types are in `src/Modnex.Launcher/Core/Contracts/`:
 
-## Unresolved contract questions
+- **Project/target:** `ModProject`, `CreateProjectRequest`, `GameTarget`, `LoaderSelection`. Drafts may omit `WorkspaceId`; execution may not.
+- **Workspace:** `WorkspaceBinding` exposes an ID and display-only path. `WorkspaceFileOperationRequest` binds file work to project/workspace/operation/run IDs and a relative path; there is no boolean check-then-write authorization API.
+- **Capabilities/discovery:** `GameCapabilities` is evidence for one exact target/operation and carries adapter/schema versions, timestamp, limitations and structured diagnostics. Optional `IGameInstallationDiscovery` accepts only a `GameDiscoveryRequest` with `IReadOnlyDirectoryScope`.
+- **Brief/skills:** `TaskBrief` separates user-editable constraints from enforced constraints. `ApprovedBriefSnapshot` pins brief plus resolved context by ID/revision/hash. Skill references include source, version, content hash and trust state.
+- **Agent/security:** `AgentRunRequest` carries the approved snapshot and workspace ID. The manager creates a run ID and returns an `AgentRunSession`. Raw provider tool calls are untrusted; the manager validates them and creates scoped `AgentToolRequest`s with operation IDs/digests. An `ApprovalGrant` binds approval to the exact operation/digest/expiry.
+- **Pipeline:** `BuildRequest`, `TestRequest` and `InstallRequest` are separate. `PipelineResult` contains operation ID, terminal status, diagnostics and artifact references. Test and install have stage-specific result/evidence types.
 
-- Should `IProjectManager.CreateAsync` accept a user-selected root or only a validated workspace id?
-- Are provider events persisted by AI manager, event store, or Project Manager?
-- How are structured tool requests represented and authorized before execution?
-- Is `DetectInstallationAsync` a read-only optional capability with explicit user-selected roots?
-- Should builder/tester/installer share a common pipeline interface or remain separate use cases?
-- Which errors use typed result unions versus exceptions for infrastructure faults?
-- How are skill source, trust, and version pins recorded with a run?
-- What logging backend and secret-redaction policy will implement `IAppLogger`?
+## Contract rules
 
-Do not implement provider execution based on this draft until the owners resolve the relevant questions and security boundary.
+- IDs and hashes are identifiers, not permissions. Workspace Manager resolves IDs and mediates filesystem operations.
+- Hash strings use lowercase hexadecimal SHA-256. Brief content hash covers a versioned canonical serialization of both editable brief and resolved context. An operation request digest covers the operation kind, tool key, project/workspace/run scope, target and canonical arguments; workspace file digests also include relative path and content hash. Digest calculation/verification is not implemented yet.
+- Absolute local paths are display/storage details; they are not sent to a provider in a brief or exported snapshot.
+- A capability report is stale when target, requested operation, adapter version or schema changes.
+- `LoaderSelection.Unspecified` means a draft needs a decision; `NotApplicable` must come from adapter rules; `Selected` requires a stable loader key. No sentinel key is used for “none”.
+- `PipelineStatus` is terminal: Succeeded, Failed, Cancelled, Denied or Unsupported. Running/AwaitingApproval are progress states, not terminal results.
+- Artifact identity includes SHA-256. Test/install consume the reviewed artifact ID and matching hash, not a mutable path alone.
+- Installation consent binds to exact artifact, destination and change-plan digest. Rollback state is recorded separately from operation outcome.
+- The first run stream is one-shot; persistence/resume is deferred. Run and event storage is required before production provider execution.
+- Skills and provider output never add permissions. Tool requests are validated and authorized independently.
+
+## Open items left for follow-up
+
+- VOV-03: choose the first Minecraft edition, game version, loader and installation layout.
+- DAN-02/DAN-03: decide composition/configuration/logging and SQLite migration implementation.
+- DAN-05: threat model, approval policy defaults, Windows path/reparse-point behavior and isolation.
+- DAN-06: decide run/event persistence, provider error mapping and whether/when resume is needed.
+- VOV-04/VOV-05: implement a real adapter and reproducible pipeline fixture, then test the verification cases in the owner reviews.
+- VOV-06: define full asset license/provenance model; intentionally excluded from this contract slice.
+
+Owner review records: [DAN-01](reviews/DAN-01-contract-review.md), [VOV-01](reviews/VOV-01-contract-review.md), [FND-01 reconciliation](reviews/FND-01-reconciliation.md).

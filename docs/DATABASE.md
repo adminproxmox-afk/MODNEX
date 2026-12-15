@@ -1,16 +1,23 @@
 # Local database
 
-There is no database in the current build; all sample state is in memory and is lost at exit. The schema below is a proposal, not a migration.
+There is still no database in the application; demo state is in memory. [schema-draft.sql](data/schema-draft.sql) is an updated proposal aligned with the reviewed C# contract shapes. It is not a migration and the application does not execute it.
 
-## Candidate entities
+## Proposed entities
 
-- `Games`: id, stable key, display name, registry source, created/updated timestamps.
-- `GameInstallations`: game id, user-selected path, edition/version, detected-at, detection confidence; paths are local and sensitive.
-- `Projects`: id, name, game id, description, workspace path, status, timestamps.
-- `Tasks`: id, project id, user prompt, structured brief, provider key, status, timestamps.
-- `AgentRuns`: task id, provider/version, start/end, outcome, consent record reference.
-- `Artifacts`: run id, relative path, kind, hash, size, provenance.
-- `Skills`: stable id, version, source, trust state, enabled state.
-- `Preferences`: key/value with schema version; secrets should not be stored as plain values.
+- **Games** — stable key, display name, catalog metadata/status.
+- **Workspaces** — local canonical root and display path, availability, timestamps. Roots are private local data. Workspace IDs are lookup keys, not grants.
+- **Game installations** — user-selected profile/root metadata and observed target/evidence. Detection does not authorize installation.
+- **Projects** — stable id, `GameTarget` snapshot, description, nullable workspace ID, lifecycle status and timestamps. Drafts can exist without a workspace; execution requires a valid binding.
+- **Capability reports** — target, operation, support state, adapter/schema versions, diagnostics and check time. Evidence is invalidated by a target or adapter change.
+- **Brief snapshots** — immutable brief and resolved context by `(BriefId, Revision)`, schema/prompt-engine versions, a hash covering both, and approval ID/time.
+- **Agent runs/events** — project/workspace/provider, pinned brief revision/hash, normalized sanitized events, terminal state. Production execution must persist these before claiming history/resume support.
+- **Operations** — build/test/install/tool attempts keyed by OperationId, context, status, timestamps, result/diagnostics. A run may produce several operations.
+- **Operation approvals/journal** — approval bound to operation ID, request digest, kind and expiry; typed actor/outcome records for audit.
+- **Artifacts** — project/operation/run, kind, workspace-relative path, SHA-256 and size. Full source/license provenance is deferred to VOV-06.
+- **Skills/preferences** — version/source/hash/trust metadata and nonsecret local preferences. Credentials require protected OS storage, not this table.
 
-Use foreign keys, stable identifiers, UTC timestamps, parameterized queries, explicit migrations and transactional updates. Store only relative paths for artifacts inside a managed workspace. Never cascade-delete user files through a database delete. Define backup/export/retention and migration recovery before shipping persistence. SQLite provider and migration library are undecided.
+## Integrity and lifecycle
+
+Use foreign keys, stable IDs, UTC timestamps, parameterized queries, explicit migrations and transactional updates. Persist only a `WorkspaceId` on projects; store the canonical root in the private workspace table. Never cascade-delete user files when deleting a database row. Keep immutable brief revisions and artifact hashes. Install approval records must expire and be consumed/revalidated; a fresh destination or package hash requires a new approval.
+
+Before choosing SQLite libraries, decide migration ownership, transaction boundaries, backup/restore, schema downgrade policy, export/redaction, retention of logs and workspace path protection. The provider and migration library remain undecided. No secrets should be stored in plaintext preferences.

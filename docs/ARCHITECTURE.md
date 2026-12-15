@@ -27,11 +27,11 @@ Infrastructure (SQLite, files, providers) → Core/Application contracts
 
 Add an interface only at a real replacement, security, or test boundary. Avoid a generic plugin framework before there are multiple concrete implementations.
 
-## Proposed run flow
+## Approved contract flow
 
-UI command → use case validates project/game/provider → adapter reports capabilities → prompt engine creates preview → user approves → workspace policy creates run context → provider executes approved actions → events/artifacts are recorded → builder/tester report evidence → installer asks explicit confirmation.
+UI command → Project Manager returns project metadata/target → Workspace Manager binds an optional user-selected root → adapter reports capability for exact target and operation → Prompt Engine creates a draft → user approves a versioned brief/context snapshot → Agent Manager verifies snapshot/workspace and creates a run → provider emits typed events/tool requests → Security validates, approves and executes each request → Build/Test/Install run as separate operations with artifact hashes and rollback evidence.
 
-Each stage returns typed outcomes and cancellation/errors. Long-running work must be asynchronous and cancellable. No provider output is trusted as a command or path.
+Contracts for this flow are in `Core/Contracts`. Each stage returns typed outcomes and accepts cancellation. No provider output is trusted as a command or path. Current code provides only contracts and a nonfunctional adapter skeleton; the flow is not wired up.
 
 ## Growth path
 

@@ -1,6 +1,6 @@
 # Daniil — Core, Architecture & AI Integration
 
-**Role source:** supplied in the project brief. **Human identity/author attribution:** not independently verified.
+**Role source:** supplied in the project brief. **Human identity:** confirmed by Daniil in chat on 2026-12-15. This does not retroactively confirm authorship of earlier repository changes.
 
 ## Ownership
 

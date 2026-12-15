@@ -4,11 +4,11 @@ Codex, Claude Code, and local model providers are **not integrated** in this bui
 
 ## Provider boundary
 
-An eventual provider reports capabilities and availability, starts a run from a structured request, streams typed events, supports cancellation, and returns outcome/artifact references. A provider must not receive unrestricted host access by default. The application owns policy, workspace scope, approvals, logs, and state transitions; provider-specific transport stays in an infrastructure adapter.
+The approved contract direction accepts `AgentRunRequest` with a workspace ID and immutable `ApprovedBriefSnapshot`. The AI Agent Manager verifies the snapshot/binding, creates the run ID and returns an `AgentRunSession` with typed events plus a terminal result. Provider tool calls/messages are untrusted; the manager validates and normalizes them before exposing a scoped `AgentToolRequest`. Provider protocols remain behind `IAgentProvider`. These are interfaces only; no provider process, availability check or authentication exists.
 
 ## Run lifecycle
 
-Unavailable → Ready after an explicit diagnostic → Awaiting user review → Running → Succeeded / Failed / Cancelled. Log provider identity/version, sanitized input summary, approved capability set, timestamps, output and errors. Secrets come from an OS credential store or user-supplied secure channel, never source control or ordinary preferences.
+Unavailable → Ready after an explicit diagnostic → Awaiting user review → Running → Succeeded / Failed / Cancelled. Every requested tool action is represented as a typed request with operation ID and digest, then checked by Security; provider code does not directly access files or launch commands. Run streams are one-shot in this foundation. Persistence/resume, authentication and secret storage are future tasks. Log provider identity/version, sanitized input summary, approved capability set, timestamps, output and errors.
 
 ## Integration questions
 

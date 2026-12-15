@@ -5,3 +5,23 @@
 - Author: unconfirmed (assistant session; no human developer specified).
 - Record: [setup foundation](entries/2026-12-15-modara-foundation.md).
 - Scope: shared planning/contracts prepared; Daniil-owned functionality is not claimed complete.
+
+## 2026-12-15 — DAN-01 contract review started
+
+- Task owner: Daniil. Human authorship of the review text is unconfirmed; draft prepared in assistant session at Daniil's request.
+- Record: [DAN-01 review](entries/2026-12-15-dan01-contract-review.md).
+- Status at review start: IN PROGRESS; later completed after joint sign-off and contract merge (see [merge record](entries/2026-12-15-dan01-contract-merge.md)).
+
+## 2026-12-15 — VOV-01 review received
+
+- Task owner: Daniil. Human authorship of the attached review is unconfirmed, as stated in that document.
+- Records: [copied VOV-01 review](../../reviews/VOV-01-contract-review.md), [FND-01 reconciliation](../../reviews/FND-01-reconciliation.md).
+- Result at review stage: Vova-facing questions were synthesized; Daniil accepted the direction. Contract edits and build verification are recorded in the merge entry below.
+- Daniil confirmed Vova's joint sign-off in chat; exact contract merge is documented in FND-01 reconciliation.
+
+## 2026-12-15 — DAN-01 contract merge
+
+- Task owner: Daniil. Contract edits prepared in assistant session at his request; human authorship of code edits is not attributed.
+- Record: [DAN-01 merge](entries/2026-12-15-dan01-contract-merge.md).
+- Result: Daniil reported Vova's confirmation. Updated C# DTOs/interfaces, adapter skeleton, integration docs and SQLite schema draft. DAN-01 complete; implementation services remain future work.
+- Checks: solution build succeeded with 0 warnings/errors; schema draft applied to an in-memory SQLite database.
