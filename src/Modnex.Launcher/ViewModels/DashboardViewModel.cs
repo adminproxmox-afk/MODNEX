@@ -45,7 +45,24 @@ public partial class DashboardViewModel : ViewModelBase
     private void GenerateBrief()
     {
         var idea = string.IsNullOrWhiteSpace(Prompt) ? "(no idea provided)" : Prompt.Trim();
-        TaskBrief = $"DEMO BRIEF · Minecraft\n\nGoal\n{idea}\n\nScope\n• Define armor set concept and item attributes\n• Identify target loader and game version before implementation\n• Document assets, recipes, balance and validation needs\n\nConstraints\nNo game adapter or agent provider is connected. This brief is illustrative; no files or Minecraft mod are produced.\n\nSelected provider\nCodex · unavailable (integration in development)";
+        TaskBrief = $"""
+            DEMO BRIEF · Minecraft
+            {GamesViewModel.PlannedTargetLabel}
+
+            Goal
+            {idea}
+
+            Scope
+            • Define the mod's behavior and acceptance criteria
+            • Check compatibility with the planned target
+            • Document assets, recipes, balance and validation needs
+
+            Constraints
+            This demo generates a local preview only. Game operations are unavailable.
+
+            Selected provider
+            Codex · unavailable (integration in development)
+            """;
         RecordActivity("Generated a demo brief");
     }
 }

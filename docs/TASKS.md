@@ -11,7 +11,7 @@ Statuses: BACKLOG, TODO, IN PROGRESS, REVIEW, DONE, BLOCKED. Priority: P0 launch
 | DATA-01 | Choose SQLite provider, migrations and persistence model | P0 | TODO | Daniil | CORE-01, FND-01 | Schema and migration decision reviewed; backup/privacy defined |
 | PROJ-01 | Implement persistent project lifecycle | P1 | BACKLOG | Daniil | DATA-01, workspace contract | Create/list/update, validation, migration tests and failure states |
 | UI-01 | Split shell into page view models/views and polish responsive states | P0 | IN PROGRESS | Vova | Contract review | Each requested page has owned view/model and empty/error states |
-| GAME-01 | Select Minecraft edition, version range and mod loader | P0 | BLOCKED | Vova + Daniil | Product decision | Explicit supported target and compatibility evidence agreed |
+| GAME-01 | [Review Minecraft Java 1.20.1 and Forge target](reviews/VOV-03-minecraft-target.md) | P0 | REVIEW | Vova + Daniil | Selected product target | Agree on pinned Forge build, client layout and compatibility evidence |
 | WORK-01 | Define workspace roots, path policy, and recovery | P1 | BACKLOG | Daniil | SECURITY review | Safe path tests and user-controlled root behavior documented |
 | AI-01 | Select first provider protocol and permissions | P1 | BACKLOG | Daniil | SECURITY review, FND-01 | Availability, cancellation, events and secret handling decided |
 | MOD-01 | Define build/test/install lifecycle against chosen loader | P1 | BLOCKED | Vova | GAME-01 | Reproducible project fixture and acceptance criteria documented |

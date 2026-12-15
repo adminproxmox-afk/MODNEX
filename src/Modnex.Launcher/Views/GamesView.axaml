@@ -11,8 +11,10 @@
     <Border IsVisible="{Binding HasMatch}" Classes="card">
       <StackPanel Spacing="10">
         <TextBlock Text="{Binding GameName}" FontSize="20" FontWeight="SemiBold"/>
-        <TextBlock Text="Demonstration catalog entry" Foreground="{StaticResource Muted}"/>
-        <TextBlock Text="Modding status: adapter not implemented" Foreground="{StaticResource Warning}"/>
+        <TextBlock Text="{x:Static vm:GamesViewModel.PlannedTargetLabel}" TextWrapping="Wrap"/>
+        <TextBlock Classes="caption" Text="Demo catalog · Project drafts only"/>
+        <TextBlock Text="Discovery, build, test and install are unavailable."
+                   Foreground="{StaticResource Warning}" TextWrapping="Wrap"/>
         <Button Classes="primary" Content="Create project" HorizontalAlignment="Left"
                 Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).NavigateCommand}"
                 CommandParameter="Projects"/>

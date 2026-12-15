@@ -8,7 +8,7 @@ Dashboard shows the session project count, three most recent projects and three 
 
 The sidebar creation button and the Minecraft card open the same Projects form. Submitting by button or Enter trims the name and rejects empty names and case-insensitive duplicates. A successful submission adds the project to the top of the session list and updates Dashboard. Closing the launcher clears the session.
 
-Games matches a trimmed, case-insensitive substring against the single demo game name. An unmatched query shows an empty state. Clearing the query restores the card.
+Games matches a trimmed, case-insensitive substring against the single demo game name. An unmatched query shows an empty state. Clearing the query restores the card. Games, the Projects form and the shared demo brief display the [planned Forge target](reviews/VOV-03-minecraft-target.md). The label describes the development target and grants no execution capability.
 
 ## Design system
 

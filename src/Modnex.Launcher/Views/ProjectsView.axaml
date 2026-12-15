@@ -7,6 +7,7 @@
     <Border Classes="card">
       <StackPanel Spacing="10">
         <TextBlock Classes="heading" Text="New Minecraft project"/>
+        <TextBlock Text="{x:Static vm:GamesViewModel.PlannedTargetLabel}" TextWrapping="Wrap"/>
         <TextBlock Text="Demo projects are cleared when you close the launcher."
                    Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,6,0,0">

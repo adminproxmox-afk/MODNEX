@@ -1,5 +1,11 @@
 # Unassigned coordination work log
 
+## 2026-12-15 — Minecraft Java and Forge target
+
+- Author: unconfirmed.
+- Record: [VOV-03 selection and compatibility checks](entries/2026-12-15-vov-03-forge.md).
+- VOV-03 and GAME-01 in REVIEW. The first target is planned for Java Edition 1.20.1 with Forge 47.4.28.
+
 ## 2026-12-15 — FND-01 contract revision
 
 - Author: unconfirmed.
