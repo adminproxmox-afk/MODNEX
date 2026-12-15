@@ -120,23 +120,25 @@
         </StackPanel>
       </Border>
       <Border Grid.Column="1" Classes="card">
-        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="14">
+        <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="10">
           <TextBlock Classes="heading" Text="Quick brief"/>
-          <TextBox Grid.Row="1" Text="{Binding Prompt}" AcceptsReturn="True" MinHeight="106" MaxHeight="170"
+          <TextBox Grid.Row="1" Text="{Binding Studio.Prompt, Mode=TwoWay}" AcceptsReturn="True" MinHeight="106" MaxHeight="170"
                    TextWrapping="Wrap" VerticalContentAlignment="Top" PlaceholderText="Describe your mod idea…"
                    AutomationProperties.Name="Mod idea"/>
-          <Button Grid.Row="2" Classes="primary" Content="Generate demo brief" Command="{Binding GenerateBriefCommand}"/>
+          <TextBlock Grid.Row="2" Classes="caption" Foreground="#FFB2A6" Text="{Binding Studio.Error}"
+                     IsVisible="{Binding Studio.Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+          <Button Grid.Row="3" Classes="primary" Content="Generate demo brief" Command="{Binding Studio.GenerateBriefCommand}"/>
         </Grid>
       </Border>
     </Grid>
 
-    <Border Classes="card" IsVisible="{Binding TaskBrief, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+    <Border Classes="card" IsVisible="{Binding Studio.TaskBrief, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
       <StackPanel Spacing="12">
         <TextBlock Classes="heading" Text="Technical brief"/>
-        <TextBlock Text="{Binding TaskBrief}" TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
+        <TextBlock Text="{Binding Studio.TaskBrief}" TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
       </StackPanel>
     </Border>
-    <Border Classes="card">
+    <Border Classes="card" IsVisible="{Binding Settings.ShowActivity}">
       <StackPanel Spacing="10">
         <TextBlock Classes="heading" Text="Recent activity"/>
         <ItemsControl ItemsSource="{Binding Activity}">

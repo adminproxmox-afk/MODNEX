@@ -10,10 +10,17 @@ public partial class MainViewModel : ViewModelBase
     public ProjectsViewModel ProjectsPage { get; } = new();
     public GamesViewModel GamesPage { get; } = new();
     public DashboardViewModel DashboardPage { get; }
+    public AiStudioViewModel StudioPage { get; }
+    public AiAgentsViewModel AgentsPage { get; } = new();
+    public SkillsViewModel SkillsPage { get; } = new();
+    public SettingsViewModel SettingsPage { get; }
+    public DocumentationViewModel DocumentationPage { get; } = new();
 
     public MainViewModel()
     {
-        DashboardPage = new DashboardViewModel(ProjectsPage.Projects, GameRegistry.Minecraft.Metadata.Name);
+        StudioPage = new(ProjectsPage.Projects, AgentsPage, SkillsPage);
+        SettingsPage = new(AgentsPage);
+        DashboardPage = new(StudioPage, SettingsPage, GameRegistry.Minecraft.Metadata.Name);
     }
 
     public bool IsDashboard => CurrentPage == "Dashboard";
@@ -26,9 +33,9 @@ public partial class MainViewModel : ViewModelBase
     public bool IsDocumentation => CurrentPage == "Documentation";
     public string PageDescription => CurrentPage switch
     {
-        "Games" => "Your game library", "Projects" => "Mod projects and workspaces", "AI Studio" => "Turn a mod idea into an agent-ready brief",
-        "AI Agents" => "Provider integrations are not connected yet", "Skills" => "Specialized knowledge catalog", "Settings" => "Launcher preferences",
-        "Documentation" => "Project guide and implementation status", _ => "Your modding workspace at a glance"
+        "Games" => "Your game library", "Projects" => "Mod projects and workspaces", "AI Studio" => "Draft and review a local mod brief",
+        "AI Agents" => "Provider preferences and availability", "Skills" => "Sample topics for your brief", "Settings" => "Session preferences",
+        "Documentation" => "Guides included with this build", _ => "Your modding workspace at a glance"
     };
     partial void OnCurrentPageChanged(string value)
     {

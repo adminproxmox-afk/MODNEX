@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Modnex.Launcher.ViewModels"
+             x:Class="Modnex.Launcher.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <StackPanel Spacing="16">
+    <Border Classes="card">
+      <StackPanel Spacing="14">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Classes="heading" Text="Appearance"/>
+          <TextBlock Grid.Column="1" Classes="caption" VerticalAlignment="Center" Text="Dark theme · English"/>
+        </Grid>
+        <CheckBox Content="Always use a compact sidebar" IsChecked="{Binding CompactSidebar, Mode=TwoWay}"/>
+        <TextBlock Classes="caption" IsVisible="{Binding NarrowWindow}" Text="The sidebar also collapses automatically in narrow windows."/>
+        <CheckBox Content="Show recent activity on Dashboard" IsChecked="{Binding ShowActivity, Mode=TwoWay}"/>
+      </StackPanel>
+    </Border>
+    <Border Classes="card">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="18">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="heading" Text="Preferred provider"/>
+          <TextBlock Classes="caption" Text="Applies to preview text only. All integrations are unavailable."/>
+        </StackPanel>
+        <ComboBox Grid.Column="1" ItemsSource="{Binding Agents.Providers}" Width="200" VerticalAlignment="Center"
+                  AutomationProperties.Name="Preferred provider" SelectedItem="{Binding Agents.Preferred, Mode=TwoWay}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:ProviderOption">
+              <TextBlock Text="{Binding Name}"/>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </Grid>
+    </Border>
+    <Border Classes="card">
+      <StackPanel Spacing="8">
+        <TextBlock Classes="heading" Text="Project storage"/>
+        <TextBlock Text="No workspace connected" Foreground="{StaticResource Warning}"/>
+        <TextBlock Classes="caption" Text="Projects, asset metadata, briefs and preferences are cleared when you close the launcher."/>
+      </StackPanel>
+    </Border>
+    <Button Content="Restore preference defaults" Command="{Binding RestoreDefaultsCommand}"/>
+  </StackPanel>
+</UserControl>

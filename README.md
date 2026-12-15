@@ -15,17 +15,20 @@ Open **Projects**, enter a name and press Enter or **Create project**. Dashboard
 
 In **Projects → Assets**, open Aetherguard Armor to inspect example credits, licenses and processing history. **Edit manifest** validates [asset metadata](docs/modules/asset-pipeline.md) for the current session. No media files are imported.
 
+In **AI Studio**, select a session project and expand **Edit brief details**. AI Agents and Skills change the labels in the preview. The five most recent revisions stay in memory. Navigate with Ctrl+1 through Ctrl+8. **Documentation** includes four offline guides.
+
 ## Repository
 
 - `src/Modnex.Launcher/` — Avalonia desktop app and MVVM presentation layer.
 - `tests/AssetManifest.Checks/` — asset provenance, validation and editor checks.
 - `tests/GameRegistry.Checks/` — [registry and version comparison checks](docs/TESTING.md).
+- `tests/Ui.Checks/` — headless navigation, layout and interaction checks.
 - `docs/` — product, architecture, safety, and delivery notes.
 - `docs/decisions/` — architecture decision records.
 
 ## Status
 
-The sidebar switches between eight sections and collapses to icons in narrow windows. Dashboard, Projects and Games have dedicated views and view models. Data is in memory. The [Minecraft adapter](docs/modules/minecraft-adapter.md) reports compatibility only. SQLite, provider integrations, game discovery, agent execution, workspace isolation, launcher build/test/install pipelines and localization are future work. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
+All eight sections have dedicated views and view models. The sidebar collapses to icons in narrow windows. Data is in memory. The [Minecraft adapter](docs/modules/minecraft-adapter.md) reports compatibility only. SQLite, provider integrations, game discovery, agent execution, workspace isolation, launcher build/test/install pipelines and localization are future work. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
 
 ## Development
 

@@ -1,5 +1,11 @@
 # Unassigned coordination work log
 
+## 2026-12-15 — Dedicated launcher sections
+
+- Author: unconfirmed.
+- Record: [VOV-02 and UI-01 final section extraction and checks](entries/2026-12-15-vov-02-sections.md).
+- VOV-02 and UI-01 are DONE for the demo interface. All eight pages have dedicated views and view models.
+
 ## 2026-12-15 — Asset manifest and provenance
 
 - Author: unconfirmed.

@@ -1,0 +1,90 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Modnex.Launcher.ViewModels"
+             x:Class="Modnex.Launcher.Views.AiStudioView"
+             x:DataType="vm:AiStudioViewModel">
+  <StackPanel Spacing="16">
+    <Grid ColumnDefinitions="1.55*,*" ColumnSpacing="16">
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="heading" Text="Mod idea"/>
+          <TextBox Text="{Binding Prompt, Mode=TwoWay}" AcceptsReturn="True" Height="106" TextWrapping="Wrap"
+                   AutomationProperties.Name="Mod idea" PlaceholderText="Describe what the player should experience…"/>
+          <TextBlock Text="{Binding Error}" Foreground="#FFB2A6" TextWrapping="Wrap"
+                     IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+          <Button Classes="primary" Content="Generate demo brief" Command="{Binding GenerateBriefCommand}"/>
+          <TextBlock Classes="caption" Text="Local preview only. No requests, approvals or agent runs."/>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="1" Classes="card">
+        <StackPanel Spacing="9">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="heading" Text="Brief context"/>
+            <Button Grid.Column="1" Classes="link" Content="Unassign" Command="{Binding UnassignProjectCommand}"
+                    IsVisible="{Binding Project, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+          </Grid>
+          <ComboBox ItemsSource="{Binding Projects}" SelectedItem="{Binding Project, Mode=TwoWay}" IsEnabled="{Binding HasProjects}"
+                    HorizontalAlignment="Stretch" PlaceholderText="Select project (optional)" AutomationProperties.Name="Project"/>
+          <TextBlock Classes="caption" IsVisible="{Binding !HasProjects}" Text="No projects yet. Draft without a project."/>
+          <TextBlock Classes="caption" Text="{x:Static vm:GamesViewModel.PlannedTargetLabel}"/>
+          <TextBlock Text="{Binding Agents.Preferred.Name, StringFormat='{}{0} · Unavailable'}" Foreground="{StaticResource Warning}"/>
+          <TextBlock Classes="caption" Text="{Binding Skills.Selection, StringFormat='Sample skills · {0}'}"/>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Classes="link" Content="Providers →" Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).NavigateCommand}" CommandParameter="AI Agents"/>
+            <Button Classes="link" Content="Skills →" Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).NavigateCommand}" CommandParameter="Skills"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+    <Expander Header="Edit brief details" HorizontalAlignment="Stretch">
+      <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="12">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="caption" Text="Title"/>
+          <TextBox AutomationProperties.Name="Brief title" Text="{Binding Title, Mode=TwoWay}" PlaceholderText="Mod name"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Spacing="6">
+          <TextBlock Classes="caption" Text="Goal"/>
+          <TextBox AutomationProperties.Name="Goal" Text="{Binding Goal, Mode=TwoWay}" PlaceholderText="Defaults to your idea"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Spacing="6">
+          <TextBlock Classes="caption" Text="Requirements"/>
+          <TextBox AutomationProperties.Name="Requirements" Text="{Binding Requirements, Mode=TwoWay}" Classes="brief"/>
+          <TextBlock Classes="caption" Text="User constraints"/>
+          <TextBox AutomationProperties.Name="User constraints" Text="{Binding Constraints, Mode=TwoWay}" Classes="brief"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Grid.Column="1" Spacing="6">
+          <TextBlock Classes="caption" Text="Questions"/>
+          <TextBox AutomationProperties.Name="Questions" Text="{Binding Questions, Mode=TwoWay}" Classes="brief"/>
+          <TextBlock Classes="caption" Text="Answers"/>
+          <TextBox AutomationProperties.Name="Answers" Text="{Binding Answers, Mode=TwoWay}" Classes="brief"/>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Spacing="6">
+          <TextBlock Classes="caption" Text="Acceptance criteria"/>
+          <TextBox AutomationProperties.Name="Acceptance criteria" Text="{Binding AcceptanceCriteria, Mode=TwoWay}" Classes="brief"/>
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Classes="link" Content="Update preview" Command="{Binding GenerateBriefCommand}"/>
+            <TextBlock Text="{Binding Error}" Foreground="#FFB2A6" VerticalAlignment="Center"/>
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </Expander>
+    <Border Classes="card">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="heading" Text="{Binding PreviewHeading}"/>
+        <SelectableTextBlock Text="{Binding TaskBrief, TargetNullValue='Generate a demo brief to review the draft here.'}"
+                             TextWrapping="Wrap" Foreground="#D2CCE7"/>
+      </StackPanel>
+    </Border>
+    <TextBlock Classes="heading" Text="Recent revisions"/>
+    <TextBlock Classes="caption" IsVisible="{Binding !History.Count}" Text="No revisions in this session."/>
+    <ItemsControl ItemsSource="{Binding History}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:DemoRevision">
+          <Expander Header="{Binding Number, StringFormat='Revision {0}'}" HorizontalAlignment="Stretch" Margin="0,0,0,8">
+            <SelectableTextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
+          </Expander>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

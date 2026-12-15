@@ -6,6 +6,16 @@
         Title="MODARA · AI Modding Launcher" Width="1280" Height="820"
         MinWidth="900" MinHeight="620" WindowStartupLocation="CenterScreen"
         Background="{StaticResource CanvasBrush}">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="Ctrl+D1" Command="{Binding NavigateCommand}" CommandParameter="Dashboard"/>
+    <KeyBinding Gesture="Ctrl+D2" Command="{Binding NavigateCommand}" CommandParameter="Games"/>
+    <KeyBinding Gesture="Ctrl+D3" Command="{Binding NavigateCommand}" CommandParameter="Projects"/>
+    <KeyBinding Gesture="Ctrl+D4" Command="{Binding NavigateCommand}" CommandParameter="AI Studio"/>
+    <KeyBinding Gesture="Ctrl+D5" Command="{Binding NavigateCommand}" CommandParameter="AI Agents"/>
+    <KeyBinding Gesture="Ctrl+D6" Command="{Binding NavigateCommand}" CommandParameter="Skills"/>
+    <KeyBinding Gesture="Ctrl+D7" Command="{Binding NavigateCommand}" CommandParameter="Settings"/>
+    <KeyBinding Gesture="Ctrl+D8" Command="{Binding NavigateCommand}" CommandParameter="Documentation"/>
+  </Window.KeyBindings>
   <Window.Resources>
     <StreamGeometry x:Key="PlusIcon">M4,12 H20 M12,4 V20</StreamGeometry>
     <StreamGeometry x:Key="DashboardIcon">M3,3 H10 V10 H3 Z M14,3 H21 V10 H14 Z M3,14 H10 V21 H3 Z M14,14 H21 V21 H14 Z</StreamGeometry>
@@ -28,7 +38,7 @@
     </Style>
   </Window.Styles>
   <Grid ColumnDefinitions="Auto,*">
-    <Border x:Name="Sidebar" Background="#15171F" BorderBrush="{StaticResource Divider}"
+    <Border x:Name="Sidebar" Classes.compact="{Binding SettingsPage.IsCompact}" Background="#15171F" BorderBrush="{StaticResource Divider}"
             BorderThickness="0,0,1,0" Padding="16,22">
       <Grid RowDefinitions="Auto,Auto,*" RowSpacing="20">
         <StackPanel Orientation="Horizontal" Spacing="12" Margin="6,0">
@@ -91,7 +101,7 @@
           </Border>
         </Grid>
       </Border>
-      <ScrollViewer Grid.Row="1">
+      <ScrollViewer Grid.Row="1" x:Name="PageScroll">
         <StackPanel Margin="28,24" Spacing="18">
           <Border IsVisible="{Binding IsDashboard}">
             <views:DashboardView DataContext="{Binding DashboardPage}"/>
@@ -102,59 +112,21 @@
           <Border IsVisible="{Binding IsProjects}">
             <views:ProjectsView DataContext="{Binding ProjectsPage}"/>
           </Border>
-          <StackPanel IsVisible="{Binding IsStudio}" Spacing="14">
-            <TextBlock Classes="heading" Text="Idea"/>
-            <TextBox Text="{Binding DashboardPage.Prompt}" AcceptsReturn="True" MinHeight="100"
-                     AutomationProperties.Name="Mod idea" TextWrapping="Wrap"/>
-            <TextBlock Text="Minecraft · Codex unavailable" Foreground="{StaticResource Warning}"/>
-            <Button Classes="primary" Content="Generate demo brief"
-                    Command="{Binding DashboardPage.GenerateBriefCommand}"/>
-            <Border Classes="card">
-              <TextBlock Text="{Binding DashboardPage.TaskBrief, TargetNullValue='Generate a demo brief to preview it here.'}"
-                         TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
-            </Border>
-            <TextBlock Classes="caption" Text="Run history and agent output will appear here when a provider is connected."/>
-          </StackPanel>
-          <StackPanel IsVisible="{Binding IsAgents}" Spacing="12">
-            <TextBlock Text="Provider integrations are not connected." Foreground="{StaticResource Warning}"/>
-            <Border Classes="card">
-              <StackPanel Spacing="5">
-                <TextBlock Text="Codex · In development" FontWeight="SemiBold"/>
-                <TextBlock Classes="caption" Text="No availability check or execution is implemented."/>
-              </StackPanel>
-            </Border>
-            <Border Classes="card">
-              <StackPanel Spacing="5">
-                <TextBlock Text="Claude Code · In development" FontWeight="SemiBold"/>
-                <TextBlock Classes="caption" Text="No availability check or execution is implemented."/>
-              </StackPanel>
-            </Border>
-            <Border Classes="card">
-              <StackPanel Spacing="5">
-                <TextBlock Text="Local Models · In development" FontWeight="SemiBold"/>
-                <TextBlock Classes="caption" Text="No local model discovery is implemented."/>
-              </StackPanel>
-            </Border>
-          </StackPanel>
-          <StackPanel IsVisible="{Binding IsSkills}" Spacing="10">
-            <TextBlock Classes="caption" Text="Specialized knowledge catalog · sample categories"/>
-            <TextBlock Text="Game Modding     Game Engine Knowledge     3D Modeling     Texturing     Animation     Sound Design     Build &amp; Testing"
-                       TextWrapping="Wrap" FontSize="17"/>
-            <TextBlock Text="Skills are informational only. No instructions or tools are loaded." Foreground="{StaticResource Warning}"/>
-          </StackPanel>
-          <StackPanel IsVisible="{Binding IsSettings}" Spacing="10">
-            <TextBlock Text="Appearance: Dark"/>
-            <TextBlock Text="Language: English (fixed for this foundation)"/>
-            <TextBlock Text="Projects folder: not configured"/>
-            <TextBlock Text="AI provider settings: integrations unavailable" Foreground="{StaticResource Warning}"/>
-          </StackPanel>
-          <StackPanel IsVisible="{Binding IsDocumentation}" Spacing="10">
-            <TextBlock Classes="heading" Text="MODARA foundation"/>
-            <TextBlock Text="A modular desktop environment for planning game modifications with external AI tools." TextWrapping="Wrap"/>
-            <TextBlock Text="This demo keeps data in memory. Games checks version compatibility. Discovery, providers, builds, tests and installation are unavailable."
-                       Foreground="{StaticResource Warning}" TextWrapping="Wrap"/>
-            <TextBlock Classes="caption" Text="Read docs/ARCHITECTURE.md, ROADMAP.md and SECURITY.md in the repository."/>
-          </StackPanel>
+          <Border IsVisible="{Binding IsStudio}">
+            <views:AiStudioView DataContext="{Binding StudioPage}"/>
+          </Border>
+          <Border IsVisible="{Binding IsAgents}">
+            <views:AiAgentsView DataContext="{Binding AgentsPage}"/>
+          </Border>
+          <Border IsVisible="{Binding IsSkills}">
+            <views:SkillsView DataContext="{Binding SkillsPage}"/>
+          </Border>
+          <Border IsVisible="{Binding IsSettings}">
+            <views:SettingsView DataContext="{Binding SettingsPage}"/>
+          </Border>
+          <Border IsVisible="{Binding IsDocumentation}">
+            <views:DocumentationView DataContext="{Binding DocumentationPage}"/>
+          </Border>
         </StackPanel>
       </ScrollViewer>
     </Grid>

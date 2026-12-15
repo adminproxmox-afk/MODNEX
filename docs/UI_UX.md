@@ -2,7 +2,7 @@
 
 ## Information architecture
 
-The shell exposes Dashboard, Games, Projects, AI Studio, AI Agents, Skills, Settings and Documentation. Sidebar selections change the visible content. The quick brief is a local demonstration.
+The shell exposes Dashboard, Games, Projects, AI Studio, AI Agents, Skills, Settings and Documentation. Each section has a dedicated view and view model. Use the sidebar, Tab and Enter or Ctrl+1 through Ctrl+8 in sidebar order. Switching sections returns the content area to the top and preserves session state.
 
 Dashboard shows the session project count, three most recent projects and three most recent activity entries. **View all** opens Projects. Dashboard and AI Studio share the idea text and local demo brief preview.
 
@@ -13,6 +13,17 @@ The sidebar creation button and the Minecraft card open the same Projects form. 
 Games matches a trimmed, case-insensitive substring against names in the [registry](modules/game-registry.md). An unmatched query shows an empty state. Clearing the query restores the cards. Games, the Projects form and the shared demo brief display the [planned Forge target](reviews/VOV-03-minecraft-target.md).
 
 Entering Games checks Build, Test and Install independently. Edit the game or Forge version and select **Check compatibility** to compare another combination. Edits clear previous results. **Reset versions** restores the catalog target and checks it again. The card offers **Create project** only for the original Minecraft target. Comparison never changes a draft, detects an installation or runs a pipeline operation.
+
+## Planning a mod
+
+1. Enter an idea on Dashboard or in AI Studio. Optionally select a session project. **Unassign** removes the association without deleting the project.
+2. Expand **Edit brief details** for a title, goal, requirements, user constraints, acceptance criteria, questions and answers. Target and integration limits remain read-only. A blank idea shows an error.
+3. Choose a preferred provider in AI Agents or Settings. Search Skills by name or description and include sample topics. Only the provider and topic names appear in the preview. The launcher sends no requests and loads no skill instructions.
+4. Select **Generate demo brief**. Changing a field, project, provider or selected skill clears the current preview. AI Studio keeps the five most recent previews in the window. These local revisions carry no approval or execution rights. No agent run log exists yet.
+
+Settings controls compact navigation, recent activity and the preferred provider for this session. Restoring defaults keeps project data intact. Dark appearance and English labels are fixed. Workspace selection and persistent settings are unavailable.
+
+Documentation searches guide titles, descriptions, section names and filenames. Each entry opens a relevant section and includes a readable copy of the Markdown file embedded at build time.
 
 ## Design system
 

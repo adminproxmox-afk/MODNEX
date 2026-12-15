@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Modnex.Launcher.ViewModels"
+             x:Class="Modnex.Launcher.Views.SkillsView"
+             x:DataType="vm:SkillsViewModel">
+  <StackPanel Spacing="14">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <TextBox PlaceholderText="Search skill names or descriptions…" AutomationProperties.Name="Search skills"
+               Text="{Binding Search, Mode=TwoWay}"/>
+      <Button Grid.Column="1" Classes="primary" Content="Open studio →"
+              Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).NavigateCommand}" CommandParameter="AI Studio"/>
+    </Grid>
+    <Border Classes="card">
+      <StackPanel Spacing="6">
+        <TextBlock Text="{Binding Selection, StringFormat='In preview · {0}'}" TextWrapping="Wrap" Foreground="{StaticResource Accent}"/>
+        <TextBlock Classes="caption" Text="Built-in samples · v1 · Select topics to include their names in your brief. No instructions or tools are loaded."/>
+      </StackPanel>
+    </Border>
+    <TextBlock Classes="caption" Text="No skills match your search." IsVisible="{Binding !HasResults}"/>
+    <ItemsControl ItemsSource="{Binding Results}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:SampleSkill">
+          <Border Classes="card" Margin="0,0,0,10" Padding="16,12">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+              <Path Data="{StaticResource CubeIcon}" Classes="icon" Stroke="{StaticResource Accent}" VerticalAlignment="Center"/>
+              <StackPanel Grid.Column="1" Spacing="4">
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding Scope}" Classes="caption"/>
+              </StackPanel>
+              <CheckBox Grid.Column="2" Content="Include in preview" VerticalAlignment="Center"
+                        AutomationProperties.Name="{Binding Name, StringFormat='Include {0}'}" IsChecked="{Binding Included, Mode=TwoWay}"/>
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

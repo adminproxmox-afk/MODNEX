@@ -1,5 +1,9 @@
 # Testing strategy
 
+## Desktop UI checks
+
+Run `dotnet run --project tests/Ui.Checks` with .NET 10. The [console harness](../tests/Ui.Checks/Program.cs) uses Avalonia.Headless 12.2.1 in the test project only. It renders the real shell without opening desktop windows and checks the eight pages, focus, keyboard navigation, draft revisions, preferences, search, offline guides and resizing at 1280×820 and 900×620. No provider or game is started.
+
 ## Asset manifest checks
 
 Run `dotnet run --project tests/AssetManifest.Checks` from the repository root with .NET 10. The [checks](../tests/AssetManifest.Checks/Program.cs) exercise the embedded sample, JSON round trips, malformed entries, path and size limits, credit and license metadata, transformation hashes, inventory projection, cancellation, session isolation and editor navigation. They use no real asset files or network sources.
