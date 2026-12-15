@@ -1,10 +1,6 @@
 -- MODARA schema proposal aligned with the reviewed contract draft. Not applied by the application.
+-- Future migrations are ordered SQL resources; PRAGMA user_version is the schema version source of truth.
 PRAGMA foreign_keys = ON;
-
-CREATE TABLE schema_migrations (
-    version TEXT PRIMARY KEY,
-    applied_at_utc TEXT NOT NULL
-);
 
 CREATE TABLE games (
     game_key TEXT PRIMARY KEY,

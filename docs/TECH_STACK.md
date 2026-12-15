@@ -9,7 +9,7 @@
 | System.Text.Json | Settings | Versioned local JSON configuration with validation and atomic replacement. |
 | xUnit v3 / Microsoft.Testing.Platform | Unit tests | Covers initial configuration behavior; runner selected in root `global.json` for .NET 10 SDK. |
 | Fluent2Theme / Inter | UI theme and type | Included by template for a consistent dark desktop shell. |
-| SQLite | Future local persistence | Not included yet; choose a maintained provider and migration approach when persistence is implemented. |
+| Microsoft.Data.Sqlite 10.0.16 | Local SQLite provider | First-party ADO.NET provider, compatible with this .NET 10 app; direct parameterized SQL avoids adding an ORM before the repository model warrants one. |
 | Git | Versioning | Repository is already a Git checkout. |
 
 Compatibility was checked against the installed SDK and a successful Avalonia template package restore. Official references: [Avalonia getting started](https://docs.avaloniaui.net/docs/get-started/) and [supported platforms](https://docs.avaloniaui.net/docs/supported-platforms). NuGet restore requires network/package source access. Package versions should be reviewed and pinned deliberately during upgrades. No change from the requested framework was needed.

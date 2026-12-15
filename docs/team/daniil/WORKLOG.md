@@ -32,3 +32,10 @@
 - Record: [DAN-02 startup foundation](entries/2026-12-15-dan02-startup-composition.md).
 - Result: accepted composition decision, validated JSON settings, trace logger, startup error UI and initial configuration tests.
 - Checks: `dotnet test --solution Modnex.slnx --no-restore` passed 4 tests; clean build and diff review recorded in the entry.
+
+## 2026-12-15 — DAN-03 SQLite provider and migrations
+
+- Task owner: Daniil (confirmed in chat); decision and repository edits prepared in assistant session, not attributed as human-authored.
+- Record: [DAN-03 SQLite decision](entries/2026-12-15-dan03-sqlite-strategy.md).
+- Result: selected Microsoft.Data.Sqlite 10.0.16, app-owned transactional SQL migrations with `PRAGMA user_version`, online pre-migration backups, and local-data privacy/retention rules. Database runtime remains future work.
+- Checks: package restore, solution build and existing tests recorded in the entry.

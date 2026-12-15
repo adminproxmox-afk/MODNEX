@@ -7,6 +7,7 @@ The foundation includes `tests/Modnex.Launcher.Tests`, currently covering defaul
 - Contract validation tests: all `LoaderSelection` state/key/version combinations, incomplete draft targets versus executable targets, capability evidence for one exact target/operation, and SHA-256 digest binding for approved brief and tool requests.
 - Core unit tests: project state transitions, brief validation, capability selection, path policy.
 - Infrastructure tests: SQLite migrations/repositories in temporary databases; provider protocol parsing using fixtures, never real credentials by default.
+- SQLite migration tests: apply each embedded migration to a temporary database; verify version, foreign keys, transaction rollback on failure, online backup integrity and restore.
 - Adapter contract tests: declared version support, unsupported inputs, build/test outcomes and failure cases.
 - UI tests: navigation, empty/loading/error states, keyboard access, narrow-window layout and demo labeling.
 - End-to-end tests: opt-in environment with disposable workspace and known game fixture; no writes to a personal installation.

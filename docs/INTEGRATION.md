@@ -69,10 +69,10 @@ All types are in `src/Modnex.Launcher/Core/Contracts/`:
 ## Open items left for follow-up
 
 - VOV-03: choose the first Minecraft edition, game version, loader and installation layout.
-- DAN-02/DAN-03: decide composition/configuration/logging and SQLite migration implementation.
+- DAN-02/DAN-03: startup/configuration/logging and SQLite provider/migration/backup/privacy decisions are recorded; runtime persistence and migration implementation remain future work.
 - DAN-05: threat model, approval policy defaults, Windows path/reparse-point behavior and isolation.
 - DAN-06: decide run/event persistence, provider error mapping and whether/when resume is needed.
 - VOV-04/VOV-05: implement a real adapter and reproducible pipeline fixture, then test the verification cases in the owner reviews.
 - VOV-06: define full asset license/provenance model; intentionally excluded from this contract slice.
 
-Owner review records: [DAN-01](reviews/DAN-01-contract-review.md), [VOV-01](reviews/VOV-01-contract-review.md), [FND-01 reconciliation](reviews/FND-01-reconciliation.md).
+Owner review records: [DAN-01](reviews/DAN-01-contract-review.md), [VOV-01](reviews/VOV-01-contract-review.md), [FND-01 reconciliation](reviews/FND-01-reconciliation.md). Startup composition is in [ADR 0006](decisions/0006-startup-configuration-logging.md); SQLite policy is in [ADR 0007](decisions/0007-sqlite-provider-migrations-backups.md).

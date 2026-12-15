@@ -1,6 +1,6 @@
 # Local database
 
-There is still no database in the application; demo state is in memory. [schema-draft.sql](data/schema-draft.sql) is an updated proposal aligned with the reviewed C# contract shapes. It is not a migration and the application does not execute it.
+The application selects `Microsoft.Data.Sqlite` 10.0.16 for its .NET 10 target. The provider is referenced but no database or migration runner is implemented yet; demo project state remains in memory. [schema-draft.sql](data/schema-draft.sql) is a proposal aligned with the reviewed C# contract shapes, not an executable application migration.
 
 ## Proposed entities
 
@@ -20,4 +20,14 @@ There is still no database in the application; demo state is in memory. [schema-
 
 Use foreign keys, stable IDs, UTC timestamps, parameterized queries, explicit migrations and transactional updates. Persist only a `WorkspaceId` on projects; store the canonical root in the private workspace table. Never cascade-delete user files when deleting a database row. Keep immutable brief revisions and artifact hashes. Install approval records must expire and be consumed/revalidated; a fresh destination or package hash requires a new approval.
 
-Before choosing SQLite libraries, decide migration ownership, transaction boundaries, backup/restore, schema downgrade policy, export/redaction, retention of logs and workspace path protection. The provider and migration library remain undecided. No secrets should be stored in plaintext preferences.
+## Selected implementation policy (DAN-03)
+
+- Use Microsoft.Data.Sqlite directly with parameterized SQL and explicit row mapping. Do not add EF Core or a third-party migration package for the current contract-oriented schema. Revisit if aggregate complexity or query needs justify an ORM.
+- Own migrations as immutable, ordered embedded SQL resources. Use `PRAGMA user_version` as the monotonic integer schema version. Apply each migration and version update in one SQLite transaction; stop startup on a failed migration. Do not automatically downgrade. Recovery is from a pre-migration backup.
+- Before each schema migration, create an SQLite online backup using the provider backup API, verify it opens and passes `PRAGMA integrity_check`, then retain the latest three successful migration snapshots. Never byte-copy a live DB/WAL pair. Keep backup and DB under the user's local application data directory.
+- Keep DB and backups local to the current OS account. Store no credentials, access tokens or raw unsanitized provider output. Workspace canonical paths remain private local metadata. Database export is off by default and, if added, requires explicit user action plus redaction of absolute local paths and sensitive operational data.
+- Provide an explicit user recovery path using retained migration backup; no silent database deletion/recreation and no downgrade migration. A failed migration preserves the backup and reports an actionable startup error.
+- Keep the initial database in `%LOCALAPPDATA%/MODARA/modara.db` (same ApplicationData fallback policy as settings). Let OS profile ACLs protect it; do not claim encryption at rest. Revisit encryption if the threat model requires it.
+- Local database contains app metadata and event history only. Generated files/artifacts stay in the workspace; deleting a database record never deletes workspace contents. Retention/cleanup of agent events and logs must be user-configurable before production agent history is enabled.
+
+The decisions above select the approach; migration runner, backups, export, retention UI and repositories remain unimplemented. No secrets should be stored in plaintext preferences or database rows.
