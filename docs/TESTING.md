@@ -1,5 +1,9 @@
 # Testing strategy
 
+## Asset manifest checks
+
+Run `dotnet run --project tests/AssetManifest.Checks` from the repository root with .NET 10. The [checks](../tests/AssetManifest.Checks/Program.cs) exercise the embedded sample, JSON round trips, malformed entries, path and size limits, credit and license metadata, transformation hashes, inventory projection, cancellation, session isolation and editor navigation. They use no real asset files or network sources.
+
 ## Game registry checks
 
 From the repository root with .NET 10, run the [console checks](../tests/GameRegistry.Checks/Program.cs) directly. They use the launcher project and add no package dependencies. A failed check exits with a nonzero code.

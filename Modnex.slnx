@@ -3,6 +3,7 @@
     <Project Path="src/Modnex.Launcher/Modnex.Launcher.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/AssetManifest.Checks/AssetManifest.Checks.csproj" />
     <Project Path="tests/GameRegistry.Checks/GameRegistry.Checks.csproj" />
   </Folder>
 </Solution>

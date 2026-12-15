@@ -14,6 +14,6 @@
 | Minecraft adapter | Vova | Demo capability reports only, discovery unavailable | [Minecraft](modules/minecraft-adapter.md) |
 | Mod pipeline | Vova | No build/test/install operations | [pipeline](modules/mod-pipeline.md) |
 | UI | Vova | Single Avalonia shell, sections and demo content | [UI](modules/ui.md) |
-| Asset pipeline | Vova | No asset tools or file processing | [assets](modules/asset-pipeline.md) |
+| Asset pipeline | Vova | In-memory manifest, provenance editor and inventory projection | [assets](modules/asset-pipeline.md) |
 
 All cross-module contracts are in `src/Modnex.Launcher/Core/Contracts/`. Owners are from the user-provided team assignment, not authorship records.

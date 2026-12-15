@@ -40,5 +40,11 @@ public partial class MainViewModel : ViewModelBase
         OnPropertyChanged(nameof(IsSettings)); OnPropertyChanged(nameof(IsDocumentation));
     }
 
-    [RelayCommand] private void Navigate(string page) { CurrentPage = page; }
+    [RelayCommand]
+    private void Navigate(string page)
+    {
+        if (page == "Projects")
+            ProjectsPage.CloseAssetsCommand.Execute(null);
+        CurrentPage = page;
+    }
 }

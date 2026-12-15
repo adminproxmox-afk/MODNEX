@@ -1,0 +1,92 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Modnex.Launcher.ViewModels"
+             xmlns:views="using:Modnex.Launcher.Views"
+             xmlns:assets="using:Modnex.Launcher.AssetPipeline"
+             x:Class="Modnex.Launcher.Views.ProjectAssetsView"
+             x:DataType="vm:ProjectAssetsViewModel">
+  <StackPanel Spacing="14">
+    <Button Classes="link" Content="← Session projects" HorizontalAlignment="Left" IsVisible="{Binding !IsEditing}"
+            Command="{Binding $parent[views:ProjectsView].((vm:ProjectsViewModel)DataContext).CloseAssetsCommand}"/>
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <StackPanel Spacing="4">
+        <TextBlock Text="{Binding ProjectName}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock Text="{Binding Summary}" Classes="caption"/>
+      </StackPanel>
+      <Button Grid.Column="1" Classes="primary" Content="Edit manifest" VerticalAlignment="Center"
+              IsVisible="{Binding !IsEditing}" Command="{Binding EditCommand}"/>
+    </Grid>
+    <TextBlock Text="Demo asset records · Session only. Files, hashes and licenses are unverified."
+               Foreground="{StaticResource Warning}" TextWrapping="Wrap"/>
+    <Border Classes="card" IsVisible="{Binding IsEditing}">
+      <StackPanel Spacing="12">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Classes="heading" Text="Asset manifest · JSON v1"/>
+          <Button Grid.Column="1" Classes="link" Content="Insert sample" IsVisible="{Binding !HasEntries}"
+                  Command="{Binding InsertSampleCommand}"/>
+        </Grid>
+        <TextBlock Classes="caption" Text="Use relative paths for PNG textures, JSON models and OGG sounds. Use null for unknown credit or license. Leave out local paths and secrets."/>
+        <TextBox AcceptsReturn="True" FontFamily="Consolas" FontSize="13" Height="220"
+                 Text="{Binding Json, Mode=TwoWay}" TextWrapping="Wrap" MaxLength="262145"
+                 AutomationProperties.Name="Asset manifest JSON"/>
+        <TextBlock Text="{Binding Error}" TextWrapping="Wrap" Foreground="#FFB2A6"
+                   IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button Classes="primary" Content="Apply to session" Command="{Binding ApplyCommand}"/>
+          <Button Content="Cancel" Command="{Binding CancelCommand}"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <StackPanel IsVisible="{Binding !IsEditing}">
+      <Border Classes="card" IsVisible="{Binding !HasEntries}">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="heading" Text="No assets recorded"/>
+          <TextBlock Classes="caption" Text="Edit the manifest to paste metadata or try the sample records."/>
+        </StackPanel>
+      </Border>
+      <ItemsControl ItemsSource="{Binding Entries}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="assets:AssetEntry">
+            <Border Classes="card" Margin="0,0,0,12">
+              <StackPanel Spacing="10">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                  <TextBlock Text="{Binding RelativePath}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Kind}" Foreground="{StaticResource Accent}"/>
+                </Grid>
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="16" RowDefinitions="Auto,Auto" RowSpacing="4">
+                  <TextBlock Classes="caption" Text="Origin"/>
+                  <TextBlock Grid.Column="1" Classes="caption" Text="Credit"/>
+                  <TextBlock Grid.Column="2" Classes="caption" Text="License"/>
+                  <TextBlock Grid.Row="1" Text="{Binding Origin}"/>
+                  <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Attribution, TargetNullValue='Missing'}" TextWrapping="Wrap"/>
+                  <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding License, TargetNullValue='Missing'}" TextWrapping="Wrap"/>
+                </Grid>
+                <TextBlock Classes="caption" Text="{Binding Source, StringFormat='Source · {0}'}"/>
+                <Expander Header="Hashes and processing history" HorizontalAlignment="Stretch">
+                  <StackPanel Spacing="6">
+                    <TextBlock Classes="caption" Text="{Binding ImportSettings, StringFormat='Import · {0}'}"/>
+                    <TextBlock Classes="caption" Text="Source SHA-256"/>
+                    <SelectableTextBlock FontFamily="Consolas" TextWrapping="Wrap" Text="{Binding SourceSha256}"/>
+                    <ItemsControl ItemsSource="{Binding History}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="assets:AssetTransform">
+                          <StackPanel Spacing="4" Margin="0,6,0,0">
+                            <TextBlock Text="{Binding Tool}" TextWrapping="Wrap"/>
+                            <TextBlock Classes="caption" Text="{Binding Version, StringFormat='Version · {0}'}"/>
+                            <TextBlock Classes="caption" Text="{Binding Settings}"/>
+                            <TextBlock Classes="caption" Text="Output SHA-256"/>
+                            <SelectableTextBlock Text="{Binding OutputSha256}" FontFamily="Consolas" TextWrapping="Wrap"/>
+                          </StackPanel>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </Expander>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

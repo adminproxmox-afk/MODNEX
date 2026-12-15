@@ -13,9 +13,12 @@ dotnet run --project src/Modnex.Launcher/Modnex.Launcher.csproj
 
 Open **Projects**, enter a name and press Enter or **Create project**. Dashboard shows the updated list and count. Demo projects last until the launcher closes. **Games** searches the local catalog. Edit Minecraft and Forge versions and select **Check compatibility** to see the status of each operation. **Generate demo brief** creates a local example.
 
+In **Projects → Assets**, open Aetherguard Armor to inspect example credits, licenses and processing history. **Edit manifest** validates [asset metadata](docs/modules/asset-pipeline.md) for the current session. No media files are imported.
+
 ## Repository
 
 - `src/Modnex.Launcher/` — Avalonia desktop app and MVVM presentation layer.
+- `tests/AssetManifest.Checks/` — asset provenance, validation and editor checks.
 - `tests/GameRegistry.Checks/` — [registry and version comparison checks](docs/TESTING.md).
 - `docs/` — product, architecture, safety, and delivery notes.
 - `docs/decisions/` — architecture decision records.

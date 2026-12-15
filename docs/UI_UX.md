@@ -8,6 +8,8 @@ Dashboard shows the session project count, three most recent projects and three 
 
 The sidebar creation button and the Minecraft card open the same Projects form. Submitting by button or Enter trims the name and rejects empty names and case-insensitive duplicates. A successful submission adds the project to the top of the session list and updates Dashboard. Closing the launcher clears the session.
 
+**Projects → Assets** opens that project's [manifest](modules/asset-pipeline.md). Aetherguard Armor contains three example records. Other projects start empty. Expand a record to inspect hashes and processing steps. **Edit manifest** accepts JSON and **Insert sample** fills an untouched empty manifest. **Apply to session** replaces the records after validation. **Cancel** discards the draft. Returning to the same project preserves unfinished edits until the launcher closes.
+
 Games matches a trimmed, case-insensitive substring against names in the [registry](modules/game-registry.md). An unmatched query shows an empty state. Clearing the query restores the cards. Games, the Projects form and the shared demo brief display the [planned Forge target](reviews/VOV-03-minecraft-target.md).
 
 Entering Games checks Build, Test and Install independently. Edit the game or Forge version and select **Check compatibility** to compare another combination. Edits clear previous results. **Reset versions** restores the catalog target and checks it again. The card offers **Create project** only for the original Minecraft target. Comparison never changes a draft, detects an installation or runs a pipeline operation.

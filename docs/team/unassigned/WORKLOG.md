@@ -1,5 +1,11 @@
 # Unassigned coordination work log
 
+## 2026-12-15 — Asset manifest and provenance
+
+- Author: unconfirmed.
+- Record: [VOV-06 manifest, editor and checks](entries/2026-12-15-vov-06-asset-manifest.md).
+- VOV-06 in REVIEW. Projects now holds session metadata for textures, models and sounds.
+
 ## 2026-12-15 — Game registry and version checks
 
 - Author: unconfirmed.
