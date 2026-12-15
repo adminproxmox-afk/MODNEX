@@ -1,0 +1,12 @@
+# Technology stack
+
+| Choice | Use | Reason / current status |
+|---|---|---|
+| C# / .NET 10 | Desktop application | .NET 10 SDK 10.0.203 and runtime are installed in the development environment. |
+| Avalonia 12.2.1 | Desktop UI | Cross-platform XAML UI; official MVVM template restored successfully against `net10.0`. |
+| CommunityToolkit.Mvvm 8.4.2 | View-model helpers | Source generators reduce property/command boilerplate; currently used by the shell. |
+| Fluent2Theme / Inter | UI theme and type | Included by template for a consistent dark desktop shell. |
+| SQLite | Future local persistence | Not included yet; choose a maintained provider and migration approach when persistence is implemented. |
+| Git | Versioning | Repository is already a Git checkout. |
+
+Compatibility was checked against the installed SDK and a successful Avalonia template package restore. Official references: [Avalonia getting started](https://docs.avaloniaui.net/docs/get-started/) and [supported platforms](https://docs.avaloniaui.net/docs/supported-platforms). NuGet restore requires network/package source access. Package versions should be reviewed and pinned deliberately during upgrades. No change from the requested framework was needed.

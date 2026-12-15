@@ -1,0 +1,16 @@
+# Security model
+
+No agent process or game-file operation runs in the current build. Future execution is high risk because providers may emit arbitrary code, commands, paths, or assets.
+
+## Required controls before enabling execution
+
+- User-selected workspace and per-run least-privilege access.
+- Explicit review for commands, network access, writes outside generated paths, installation and deletion.
+- Never execute model text directly through a shell; validate structured tool requests against an allowlist and policy.
+- Use process isolation where available; document residual host risks and do not call it a sandbox unless it is one.
+- Canonicalize paths and defend against traversal, symlinks/reparse points and time-of-check/time-of-use races.
+- Keep credentials in OS-protected storage; redact secrets from logs.
+- Record consent, provider/version, actions, file diffs, failures and rollback data.
+- Verify downloads and skill provenance; avoid silent updates.
+
+Windows sandbox choice, network policy, threat model and recovery guarantees remain unresolved. Installation must be opt-in and reversible where possible. Security review is a release gate, not a checkbox implied by a provider integration.

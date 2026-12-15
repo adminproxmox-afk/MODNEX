@@ -1,0 +1,6 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Modnex.Launcher.App" RequestedThemeVariant="Dark">
+  <Application.Styles><Fluent2Theme /></Application.Styles>
+  <Application.Resources>
+    <SolidColorBrush x:Key="Panel" Color="#171B23"/><SolidColorBrush x:Key="Muted" Color="#929BAA"/><SolidColorBrush x:Key="Accent" Color="#A78BFA"/>
+  </Application.Resources>
+</Application>
