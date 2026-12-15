@@ -9,22 +9,23 @@ public sealed class LauncherRuntime : IAsyncDisposable
     private readonly IApplicationLifecycle _lifecycle;
     private int _stopped;
 
-    private LauncherRuntime(IAppLogger logger, IConfigurationStore configurationStore, LauncherConfiguration configuration, IApplicationLifecycle lifecycle)
+    private LauncherRuntime(IAppLogger logger, IConfigurationStore configurationStore, LauncherConfiguration configuration, IApplicationLifecycle lifecycle, IProjectManager projectManager)
     {
         Logger = logger;
         ConfigurationStore = configurationStore;
         Configuration = configuration;
         _lifecycle = lifecycle;
+        ProjectManager = projectManager;
     }
 
     public IAppLogger Logger { get; }
     public IConfigurationStore ConfigurationStore { get; }
     public LauncherConfiguration Configuration { get; }
+    public IProjectManager ProjectManager { get; }
 
-    public static async Task<LauncherRuntime> StartAsync(IAppLogger logger, CancellationToken cancellationToken)
+    public static async Task<LauncherRuntime> StartAsync(IAppLogger logger, IConfigurationStore configurationStore,
+        LauncherConfiguration configuration, IProjectManager projectManager, CancellationToken cancellationToken)
     {
-        var configurationStore = new JsonFileConfigurationStore(logger);
-        var configuration = await configurationStore.LoadAsync(cancellationToken).ConfigureAwait(false);
         var lifecycle = new LauncherLifecycle(logger);
         await lifecycle.StartAsync(cancellationToken).ConfigureAwait(false);
 
@@ -33,7 +34,7 @@ public sealed class LauncherRuntime : IAsyncDisposable
             ["configurationSchemaVersion"] = configuration.SchemaVersion
         });
 
-        return new LauncherRuntime(logger, configurationStore, configuration, lifecycle);
+        return new LauncherRuntime(logger, configurationStore, configuration, lifecycle, projectManager);
     }
 
     public async Task StopAsync(CancellationToken cancellationToken)

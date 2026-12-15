@@ -12,4 +12,4 @@ Own internal implementation of those modules. Coordinate public contracts with V
 
 ## Current repository context
 
-The app has startup/configuration composition; no runtime database, provider, project repository, workspace service, skill loader, or security enforcement yet. Draft types are in `src/Modnex.Launcher/Core/Contracts/` and require joint review before cross-owner implementation.
+The app has startup/configuration composition and SQLite project metadata persistence. Provider, workspace storage/service, skill loader, and security enforcement are not implemented. Draft shared types are in `src/Modnex.Launcher/Core/Contracts/`.

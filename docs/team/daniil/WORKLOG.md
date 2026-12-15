@@ -39,3 +39,10 @@
 - Record: [DAN-03 SQLite decision](entries/2026-12-15-dan03-sqlite-strategy.md).
 - Result: selected Microsoft.Data.Sqlite 10.0.16, app-owned transactional SQL migrations with `PRAGMA user_version`, online pre-migration backups, and local-data privacy/retention rules. Database runtime remains future work.
 - Checks: package restore, solution build and existing tests recorded in the entry.
+
+## 2026-12-15 — DAN-04 persistent Project Manager
+
+- Task owner: Daniil (confirmed in chat); implementation and documentation prepared in assistant session, not attributed as human-authored.
+- Record: [DAN-04 Project Manager](entries/2026-12-15-dan04-project-manager.md).
+- Result: transactional SQLite migrations, persistent project use cases/repository, startup wiring, and failure/rollback tests. UI remains on demo data pending Vova-owned integration.
+- Checks: solution build has 0 warnings/errors; all 11 tests pass; `git diff --check` succeeds.

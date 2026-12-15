@@ -9,7 +9,7 @@ Statuses: BACKLOG, TODO, IN PROGRESS, REVIEW, DONE, BLOCKED. Priority: P0 launch
 | FND-03 | Normalize internal Modnex identifiers to MODARA | P2 | TODO | Daniil + Vova | Review solution and tooling impact | Namespace, project path, assembly, solution, XAML and docs updated together; clean build and launch smoke check |
 | CORE-01 | Choose configuration, logging and lifecycle composition approach | P0 | DONE | Daniil | FND-01 | ADR accepted; startup/shutdown/error ownership documented |
 | DATA-01 | Choose SQLite provider, migrations and persistence model | P0 | DONE | Daniil | CORE-01, FND-01 | Schema and migration decision reviewed; backup/privacy defined |
-| PROJ-01 | Implement persistent project lifecycle | P1 | BACKLOG | Daniil | DATA-01, workspace contract | Create/list/update, validation, migration tests and failure states |
+| PROJ-01 | Implement persistent project lifecycle | P1 | IN PROGRESS | Daniil + Vova | DATA-01, workspace contract | Core create/list/update, validation, migration tests are implemented; UI integration and workspace binding remain |
 | UI-01 | Split shell into page view models/views and polish responsive states | P0 | TODO | Vova | Contract review | Each requested page has owned view/model and empty/error states |
 | GAME-01 | Select Minecraft edition, version range and mod loader | P0 | BLOCKED | Vova + Daniil | Product decision | Explicit supported target and compatibility evidence agreed |
 | WORK-01 | Define workspace roots, path policy, and recovery | P1 | BACKLOG | Daniil | SECURITY review | Safe path tests and user-controlled root behavior documented |

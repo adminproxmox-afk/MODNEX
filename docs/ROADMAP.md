@@ -10,7 +10,7 @@ Priorities: **P0** launch-critical foundation, **P1** first MVP, **P2** fuller p
 
 ## Phase 1 — Launcher Foundation
 
-**Daniil:** Core composition/lifecycle, configuration and logging decisions and SQLite provider/migration/backup/privacy choices are complete. Implement persistent Project Manager and metadata next.
+**Daniil:** Core composition/lifecycle, configuration/logging and SQLite provider/migration/backup/privacy decisions are complete. Project metadata use cases, SQLite persistence and migration tests are implemented; workspace binding and UI integration remain.
 
 **Vova:** Design system, page navigation, distinct Dashboard/Games/Projects views, search/add-game UX and project creation UI.
 

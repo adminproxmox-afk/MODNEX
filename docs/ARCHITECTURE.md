@@ -2,7 +2,7 @@
 
 ## Current shape
 
-The repository currently contains one Avalonia executable. `Program` is the composition root, `LauncherRuntime` loads configuration and coordinates lifecycle, and `Views/MainWindow.axaml` renders the shell. `ViewModels/MainViewModel` owns simple navigation and the local demonstration brief. There is no database or provider integration yet. Composition is explicit/manual while the service graph is small; logging currently writes to configured `System.Diagnostics.Trace` listeners.
+The repository currently contains one Avalonia executable. `Program` invokes `LauncherBootstrap`, which is the composition root; it loads configuration, initializes the local SQLite schema, constructs `ProjectManager`, and starts `LauncherRuntime`. `Core/Projects/ProjectManager` and `Infrastructure/Data/SqliteProjectRepository` persist project metadata. `Views/MainWindow.axaml` and `ViewModels/MainViewModel` still show local demonstration project rows until UI integration is completed. There is no provider integration. Composition is explicit/manual while the service graph is small; logging currently writes to configured `System.Diagnostics.Trace` listeners.
 
 ## Target boundaries
 

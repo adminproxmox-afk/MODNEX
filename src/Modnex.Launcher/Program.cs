@@ -1,6 +1,7 @@
 using Avalonia;
 using Modnex.Launcher.Core.Configuration;
 using Modnex.Launcher.Core.Runtime;
+using Modnex.Launcher.Infrastructure.Data;
 using Modnex.Launcher.Infrastructure.Logging;
 using System;
 
@@ -16,7 +17,7 @@ sealed class Program
 
         try
         {
-            runtime = LauncherRuntime.StartAsync(logger, CancellationToken.None).GetAwaiter().GetResult();
+            runtime = LauncherBootstrap.StartRuntimeAsync(logger, CancellationToken.None).GetAwaiter().GetResult();
             LauncherBootstrap.Runtime = runtime;
         }
         catch (Exception exception)
@@ -24,6 +25,8 @@ sealed class Program
             logger.Error("MODARA startup failed.", exception);
             LauncherBootstrap.StartupError = exception is LauncherConfigurationException configurationException
                 ? configurationException.Message
+                : exception is LauncherDatabaseException databaseException
+                    ? databaseException.Message
                 : "MODARA could not start. Check the application diagnostic output and restart.";
         }
 

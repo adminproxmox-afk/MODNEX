@@ -11,7 +11,7 @@ dotnet restore src/Modnex.Launcher/Modnex.Launcher.csproj
 dotnet run --project src/Modnex.Launcher/Modnex.Launcher.csproj
 ```
 
-Use **Generate demo brief** to see an explicitly illustrative brief. Create project adds an in-memory sample entry. App settings are stored separately at `%LOCALAPPDATA%\MODARA\settings.json`; project data is not persisted yet.
+Use **Generate demo brief** to see an explicitly illustrative brief. The current Create project UI still adds an in-memory sample; the Core Project Manager persists project records in `%LOCALAPPDATA%\MODARA\modara.db` but is not yet wired to the UI. App settings are stored separately at `%LOCALAPPDATA%\MODARA\settings.json`.
 
 ## Repository
 
@@ -21,7 +21,7 @@ Use **Generate demo brief** to see an explicitly illustrative brief. Create proj
 
 ## Status
 
-The app currently has one shell view; the sidebar changes the active section label and provides initial navigation affordances. The reviewed Core/Game/Workspace/AI/Pipeline contracts and SQLite schema draft are preparation only. Project data is in memory; SQLite, provider integrations, game discovery, agent execution, workspace enforcement, build/test/install pipelines, settings editing and localization are future work. Initial settings behavior has four automated tests. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
+The app currently has one shell view; the sidebar changes the active section label and provides initial navigation affordances. The reviewed Core/Game/Workspace/AI/Pipeline contracts and most of the SQLite schema remain preparation. Persistent project metadata use cases and SQLite migrations exist, but the UI still displays demo project rows. Provider integrations, game discovery, agent execution, workspace enforcement, build/test/install pipelines, settings editing and localization are future work. Eleven automated tests cover settings and project persistence/migration. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
 
 ## Development
 

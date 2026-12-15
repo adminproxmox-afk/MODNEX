@@ -2,7 +2,7 @@
 
 ## Current implementation status
 
-The contracts below are the jointly approved foundation shape, based on the two owner reviews and Daniil's report that Vova confirmed them. The repository contains DTOs/interfaces and a nonfunctional Minecraft adapter skeleton only. It does **not** contain workspace storage/execution, provider execution, approval enforcement, SQLite persistence, game discovery or mod build/install behavior.
+The contracts below are the jointly approved foundation shape, based on the two owner reviews and Daniil's report that Vova confirmed them. The repository now also contains local SQLite persistence for project metadata. It does **not** contain workspace storage/execution, provider execution, approval enforcement, game discovery or mod build/install behavior. The UI has not yet been connected to the Project Manager.
 
 ## Target flow
 
@@ -69,7 +69,7 @@ All types are in `src/Modnex.Launcher/Core/Contracts/`:
 ## Open items left for follow-up
 
 - VOV-03: choose the first Minecraft edition, game version, loader and installation layout.
-- DAN-02/DAN-03: startup/configuration/logging and SQLite provider/migration/backup/privacy decisions are recorded; runtime persistence and migration implementation remain future work.
+- DAN-02/DAN-03: startup/configuration/logging and SQLite decisions are recorded. DAN-04 implements project metadata persistence; UI integration and workspace persistence remain future work.
 - DAN-05: threat model, approval policy defaults, Windows path/reparse-point behavior and isolation.
 - DAN-06: decide run/event persistence, provider error mapping and whether/when resume is needed.
 - VOV-04/VOV-05: implement a real adapter and reproducible pipeline fixture, then test the verification cases in the owner reviews.

@@ -3,13 +3,13 @@
         xmlns:vm="using:Modnex.Launcher.ViewModels"
         x:Class="Modnex.Launcher.Views.StartupErrorWindow"
         x:DataType="vm:StartupErrorViewModel"
-        Title="MODARA could not start" Width="520" Height="260"
-        MinWidth="460" MinHeight="230" Background="#101319">
+        Title="MODARA could not start" Width="620" Height="360"
+        MinWidth="520" MinHeight="300" Background="#101319">
   <Border Margin="24" Padding="22" CornerRadius="12" Background="#171B23">
     <StackPanel Spacing="14">
-      <TextBlock Text="Settings need attention" FontSize="21" FontWeight="SemiBold"/>
+      <TextBlock Text="MODARA could not start" FontSize="21" FontWeight="SemiBold"/>
       <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Foreground="#B8C0CD"/>
-      <TextBlock Text="Correct or remove the local settings file, then restart MODARA. Diagnostic details are available through the configured Trace listener." TextWrapping="Wrap" Foreground="#929BAA" FontSize="12"/>
+      <TextBlock Text="Follow the recovery steps above. Diagnostic details are available through the configured Trace listener." TextWrapping="Wrap" Foreground="#929BAA" FontSize="12"/>
     </StackPanel>
   </Border>
 </Window>

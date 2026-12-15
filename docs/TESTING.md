@@ -1,13 +1,13 @@
 # Testing strategy
 
-The foundation includes `tests/Modnex.Launcher.Tests`, currently covering default configuration validation, safe validation codes, JSON settings round trip, and malformed JSON handling. Run with `.NET 10 SDK`: `dotnet test --solution Modnex.slnx`. The root `global.json` selects Microsoft.Testing.Platform for `dotnet test`.
+The foundation includes `tests/Modnex.Launcher.Tests`, covering settings validation/JSON behavior, project create/list/get/update, duplicate and invalid input, status transitions, storage errors, migration rollback and backup integrity. Run with `.NET 10 SDK`: `dotnet test --solution Modnex.slnx`. The root `global.json` selects Microsoft.Testing.Platform for `dotnet test`.
 
 ## Planned layers
 
 - Contract validation tests: all `LoaderSelection` state/key/version combinations, incomplete draft targets versus executable targets, capability evidence for one exact target/operation, and SHA-256 digest binding for approved brief and tool requests.
 - Core unit tests: project state transitions, brief validation, capability selection, path policy.
 - Infrastructure tests: SQLite migrations/repositories in temporary databases; provider protocol parsing using fixtures, never real credentials by default.
-- SQLite migration tests: apply each embedded migration to a temporary database; verify version, foreign keys, transaction rollback on failure, online backup integrity and restore.
+- SQLite migration tests: apply embedded migrations to a temporary database; verify version, transactional rollback on failure and online backup integrity. Automated restore UI and full backup restoration are not implemented.
 - Adapter contract tests: declared version support, unsupported inputs, build/test outcomes and failure cases.
 - UI tests: navigation, empty/loading/error states, keyboard access, narrow-window layout and demo labeling.
 - End-to-end tests: opt-in environment with disposable workspace and known game fixture; no writes to a personal installation.

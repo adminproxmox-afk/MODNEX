@@ -10,6 +10,7 @@
   <ItemGroup>
     <Folder Include="Models\" />
     <AvaloniaResource Include="Assets\**" />
+    <EmbeddedResource Include="Infrastructure\Data\Migrations\*.sql" />
   </ItemGroup>
 
   <ItemGroup>

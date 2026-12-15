@@ -1,6 +1,6 @@
 # Local database
 
-The application selects `Microsoft.Data.Sqlite` 10.0.16 for its .NET 10 target. The provider is referenced but no database or migration runner is implemented yet; demo project state remains in memory. [schema-draft.sql](data/schema-draft.sql) is a proposal aligned with the reviewed C# contract shapes, not an executable application migration.
+The application uses `Microsoft.Data.Sqlite` 10.0.16 for its .NET 10 target. Project metadata now has an application-owned SQLite database and migration runner; the UI still displays sample project data until Vova wires it to the Project Manager. Other schema entities remain proposals. [schema-draft.sql](data/schema-draft.sql) is not executed by the app.
 
 ## Proposed entities
 
@@ -30,4 +30,6 @@ Use foreign keys, stable IDs, UTC timestamps, parameterized queries, explicit mi
 - Keep the initial database in `%LOCALAPPDATA%/MODARA/modara.db` (same ApplicationData fallback policy as settings). Let OS profile ACLs protect it; do not claim encryption at rest. Revisit encryption if the threat model requires it.
 - Local database contains app metadata and event history only. Generated files/artifacts stay in the workspace; deleting a database record never deletes workspace contents. Retention/cleanup of agent events and logs must be user-configurable before production agent history is enabled.
 
-The decisions above select the approach; migration runner, backups, export, retention UI and repositories remain unimplemented. No secrets should be stored in plaintext preferences or database rows.
+The selected migration runner and project repository are implemented. Migration rollback and backup integrity are covered by tests. Backup restore UI, retention rotation tests, export, retention settings and repositories for other entities remain unimplemented. No secrets should be stored in plaintext preferences or database rows.
+
+The first application migration stores only projects. `workspace_id` is nullable but has no foreign key yet because workspace binding persistence is not implemented; non-null workspace IDs are rejected by the current Project Manager. Add the relationship with a forward migration when Workspace Manager storage is implemented.
