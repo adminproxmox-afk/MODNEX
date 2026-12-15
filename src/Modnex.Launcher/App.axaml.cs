@@ -17,10 +17,21 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new MainWindow
+            if (LauncherBootstrap.Runtime is { } runtime)
             {
-                DataContext = new MainViewModel(),
-            };
+                desktop.MainWindow = new MainWindow
+                {
+                    DataContext = new MainViewModel(runtime.Configuration),
+                };
+            }
+            else
+            {
+                desktop.MainWindow = new StartupErrorWindow
+                {
+                    DataContext = new StartupErrorViewModel(
+                        LauncherBootstrap.StartupError ?? "MODARA runtime initialization failed."),
+                };
+            }
         }
 
         base.OnFrameworkInitializationCompleted();

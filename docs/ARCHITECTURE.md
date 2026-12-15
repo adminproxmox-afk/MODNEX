@@ -2,7 +2,7 @@
 
 ## Current shape
 
-The repository currently contains one Avalonia executable. `Views/MainWindow.axaml` renders the shell; `ViewModels/MainViewModel` owns simple navigation and the local demonstration brief. This is intentionally a starter, not a set of implemented subsystems. No database, service container, domain/application project split, or logging backend exists yet.
+The repository currently contains one Avalonia executable. `Program` is the composition root, `LauncherRuntime` loads configuration and coordinates lifecycle, and `Views/MainWindow.axaml` renders the shell. `ViewModels/MainViewModel` owns simple navigation and the local demonstration brief. There is no database or provider integration yet. Composition is explicit/manual while the service graph is small; logging currently writes to configured `System.Diagnostics.Trace` listeners.
 
 ## Target boundaries
 

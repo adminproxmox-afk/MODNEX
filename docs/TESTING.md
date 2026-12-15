@@ -1,6 +1,6 @@
 # Testing strategy
 
-No automated tests exist in this foundation yet. Do not interpret a successful build as behavioral validation.
+The foundation includes `tests/Modnex.Launcher.Tests`, currently covering default configuration validation, safe validation codes, JSON settings round trip, and malformed JSON handling. Run with `.NET 10 SDK`: `dotnet test --solution Modnex.slnx`. The root `global.json` selects Microsoft.Testing.Platform for `dotnet test`.
 
 ## Planned layers
 
@@ -11,4 +11,4 @@ No automated tests exist in this foundation yet. Do not interpret a successful b
 - UI tests: navigation, empty/loading/error states, keyboard access, narrow-window layout and demo labeling.
 - End-to-end tests: opt-in environment with disposable workspace and known game fixture; no writes to a personal installation.
 
-Test cancellation, malformed provider output, permission denial, disk-full/IO failures, path traversal and recovery. For the reviewed contract edge cases, include draft save without workspace, denied execution with missing/stale workspace, Build verified with Install unsupported, read-only discovery scope, package replacement, cancellation after install write, failed rollback, and brief edits invalidating approval. These cases are acceptance targets; no automated test project exists yet. Keep user-facing “connected/supported/complete” states tied to observable checks. A future CI pipeline should restore/build/test on Windows and publish artifacts only from reviewed release workflows.
+Test cancellation, malformed provider output, permission denial, disk-full/IO failures, path traversal and recovery. For the reviewed contract edge cases, include draft save without workspace, denied execution with missing/stale workspace, Build verified with Install unsupported, read-only discovery scope, package replacement, cancellation after install write, failed rollback, and brief edits invalidating approval. These cases remain acceptance targets and are not all automated yet. Keep user-facing “connected/supported/complete” states tied to observable checks. A future CI pipeline should restore/build/test on Windows and publish artifacts only from reviewed release workflows.

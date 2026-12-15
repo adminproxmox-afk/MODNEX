@@ -3,10 +3,10 @@
 | ID | Task | Priority | Status | Dependencies | Ready criteria |
 |---|---|---|---|---|---|
 | DAN-01 | Review Core/Project/Workspace/AI/Security contract drafts | P0 | DONE | Parallel with VOV-01; joint sign-off | Both owners' approved direction applied to shared DTOs, integration/database drafts updated, solution build succeeds |
-| DAN-02 | Decide startup, configuration and logging composition | P0 | TODO | DAN-01 | ADR states options, chosen implementation point and failure behavior |
+| DAN-02 | Decide startup, configuration and logging composition | P0 | DONE | DAN-01 | ADR states options, chosen implementation point and failure behavior |
 | DAN-03 | Select SQLite package and migration strategy | P0 | TODO | DAN-02 | Package/version, schema migration, backup and privacy decision accepted |
 | DAN-04 | Implement persistent Project Manager | P1 | BACKLOG | DAN-03, workspace decisions | Use cases, repository and tests meet docs/TASKS acceptance criteria |
 | DAN-05 | Threat-model workspace and agent permissions | P0 | TODO | DAN-01 | Threats, mitigations, residual risks and security review documented |
 | DAN-06 | Define provider run/session and event contract | P1 | BACKLOG | DAN-05, joint review | Provider lifecycle, cancellation, errors and redaction agreed |
 
-DAN-01 is complete as a contract review/merge milestone. Implementation tasks DAN-02 and later remain open.
+DAN-01 is complete as a contract review/merge milestone. DAN-02 startup/configuration/logging is complete; DAN-03 and later remain open.

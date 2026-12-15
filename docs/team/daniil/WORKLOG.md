@@ -25,3 +25,10 @@
 - Record: [DAN-01 merge](entries/2026-12-15-dan01-contract-merge.md).
 - Result: Daniil reported Vova's confirmation. Updated C# DTOs/interfaces, adapter skeleton, integration docs and SQLite schema draft. DAN-01 complete; implementation services remain future work.
 - Checks: solution build succeeded with 0 warnings/errors; schema draft applied to an in-memory SQLite database.
+
+## 2026-12-15 — DAN-02 startup/configuration/logging
+
+- Task owner: Daniil (confirmed in chat); code and documentation edits prepared in assistant session, not attributed as human-authored.
+- Record: [DAN-02 startup foundation](entries/2026-12-15-dan02-startup-composition.md).
+- Result: accepted composition decision, validated JSON settings, trace logger, startup error UI and initial configuration tests.
+- Checks: `dotnet test --solution Modnex.slnx --no-restore` passed 4 tests; clean build and diff review recorded in the entry.

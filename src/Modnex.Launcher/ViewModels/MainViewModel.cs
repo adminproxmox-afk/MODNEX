@@ -1,11 +1,21 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Modnex.Launcher.Core.Contracts;
 using System.Collections.ObjectModel;
 
 namespace Modnex.Launcher.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
+    private readonly LauncherConfiguration _configuration;
+
+    public MainViewModel() : this(LauncherConfiguration.CreateDefault()) { }
+
+    public MainViewModel(LauncherConfiguration configuration)
+    {
+        _configuration = configuration;
+    }
+
     [ObservableProperty] private string currentPage = "Dashboard";
     [ObservableProperty] private string projectName = "Aetherguard Armor";
     [ObservableProperty] private string prompt = "Создай мод, добавляющий новую броню с уникальными характеристиками";
@@ -14,6 +24,9 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private string searchText = "";
     public ObservableCollection<string> Projects { get; } = ["Aetherguard Armor", "Village ambience", "Starter workspace"];
     public ObservableCollection<string> Activity { get; } = ["Workspace prepared · demo", "Minecraft added to library", "Project Aetherguard Armor created"];
+    public string AppearanceLabel => $"Appearance: {_configuration.Theme}";
+    public string LanguageLabel => $"Language: {_configuration.PreferredLanguage}";
+    public string ProjectsRootLabel => $"Projects folder: {_configuration.ProjectsRoot}";
     public bool IsDashboard => CurrentPage == "Dashboard";
     public bool IsGames => CurrentPage == "Games";
     public bool IsProjects => CurrentPage == "Projects";

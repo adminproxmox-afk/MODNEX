@@ -1,18 +1,59 @@
-﻿using Avalonia;
+using Avalonia;
+using Modnex.Launcher.Core.Configuration;
+using Modnex.Launcher.Core.Runtime;
+using Modnex.Launcher.Infrastructure.Logging;
 using System;
 
 namespace Modnex.Launcher;
 
 sealed class Program
 {
-    // Initialization code. Don't use any Avalonia, third-party APIs or any
-    // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
-    // yet and stuff might break.
     [STAThread]
-    public static void Main(string[] args) => BuildAvaloniaApp()
-        .StartWithClassicDesktopLifetime(args);
+    public static int Main(string[] args)
+    {
+        var logger = new TraceAppLogger();
+        LauncherRuntime? runtime = null;
 
-    // Avalonia configuration, don't remove; also used by visual designer.
+        try
+        {
+            runtime = LauncherRuntime.StartAsync(logger, CancellationToken.None).GetAwaiter().GetResult();
+            LauncherBootstrap.Runtime = runtime;
+        }
+        catch (Exception exception)
+        {
+            logger.Error("MODARA startup failed.", exception);
+            LauncherBootstrap.StartupError = exception is LauncherConfigurationException configurationException
+                ? configurationException.Message
+                : "MODARA could not start. Check the application diagnostic output and restart.";
+        }
+
+        var exitCode = 1;
+        try
+        {
+            exitCode = BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        }
+        catch (Exception exception)
+        {
+            logger.Error("MODARA desktop shell failed.", exception);
+        }
+        finally
+        {
+            if (runtime is not null)
+            {
+                try
+                {
+                    runtime.StopAsync(CancellationToken.None).GetAwaiter().GetResult();
+                }
+                catch
+                {
+                    exitCode = 1;
+                }
+            }
+        }
+
+        return exitCode;
+    }
+
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>()
             .UsePlatformDetect()

@@ -1,6 +1,6 @@
 # MODARA · AI Modding Launcher
 
-An early desktop foundation for planning game mods with external AI tools. The current application is a **demonstration shell**: it has a dark Avalonia UI, navigation, seeded Minecraft/project content and a local brief-generation example. It does not connect to an agent, inspect a game installation, create a mod, build, test, or install anything.
+An early desktop foundation for planning game mods with external AI tools. The current application is a **demonstration shell**: it has a dark Avalonia UI, navigation, seeded Minecraft/project content and a local brief-generation example. Startup loads validated local settings and reports startup errors in the UI. It does not connect to an agent, inspect a game installation, create a mod, build, or install anything.
 
 ## Run
 
@@ -11,7 +11,7 @@ dotnet restore src/Modnex.Launcher/Modnex.Launcher.csproj
 dotnet run --project src/Modnex.Launcher/Modnex.Launcher.csproj
 ```
 
-Use **Generate demo brief** to see an explicitly illustrative brief. Create project adds an in-memory sample entry; nothing is persisted yet.
+Use **Generate demo brief** to see an explicitly illustrative brief. Create project adds an in-memory sample entry. App settings are stored separately at `%LOCALAPPDATA%\MODARA\settings.json`; project data is not persisted yet.
 
 ## Repository
 
@@ -21,7 +21,7 @@ Use **Generate demo brief** to see an explicitly illustrative brief. Create proj
 
 ## Status
 
-The app currently has one shell view; the sidebar changes the active section label and provides initial navigation affordances. The reviewed Core/Game/Workspace/AI/Pipeline contracts and SQLite schema draft are preparation only. Data is in memory. SQLite, provider integrations, game discovery, agent execution, workspace enforcement, build/test/install pipelines, localization, and automated C# tests are future work. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
+The app currently has one shell view; the sidebar changes the active section label and provides initial navigation affordances. The reviewed Core/Game/Workspace/AI/Pipeline contracts and SQLite schema draft are preparation only. Project data is in memory; SQLite, provider integrations, game discovery, agent execution, workspace enforcement, build/test/install pipelines, settings editing and localization are future work. Initial settings behavior has four automated tests. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
 
 ## Development
 

@@ -1,6 +1,5 @@
 namespace Modnex.Launcher.Core.Contracts;
 
-public sealed record LauncherConfiguration(string ProjectsRoot, string PreferredLanguage, string Theme);
 public sealed record LauncherEvent(string Name, DateTimeOffset OccurredAt, Guid? ProjectId, string? Summary);
 
 public interface IApplicationLifecycle
