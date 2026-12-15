@@ -2,11 +2,17 @@
 
 ## Information architecture
 
-The shell exposes Dashboard, Games, Projects, AI Studio, AI Agents, Skills, Settings and Documentation. Current UI is a single dashboard-shaped shell: sidebar selections update the page heading/description, but dedicated page workflows are not yet implemented. The quick brief is a local demonstration.
+The shell exposes Dashboard, Games, Projects, AI Studio, AI Agents, Skills, Settings and Documentation. Sidebar selections change the visible content. The quick brief is a local demonstration.
+
+Dashboard shows the session project count, three most recent projects and three most recent activity entries. **View all** opens Projects. Dashboard and AI Studio share the idea text and local demo brief preview.
+
+The sidebar creation button and the Minecraft card open the same Projects form. Submitting by button or Enter trims the name and rejects empty names and case-insensitive duplicates. A successful submission adds the project to the top of the session list and updates Dashboard. Closing the launcher clears the session.
+
+Games matches a trimmed, case-insensitive substring against the single demo game name. An unmatched query shows an empty state. Clearing the query restores the card.
 
 ## Design system
 
-Dark charcoal canvas, slightly lifted panels, violet primary action, muted secondary text, compact labels, restrained rounded corners, and text-plus-symbol navigation. Preserve clear keyboard focus, scalable layout, contrast, and minimum window sizing. Avoid relying on color alone for status. Responsive behavior should prioritize the main work area and allow the sidebar to collapse on narrow windows.
+The launcher defines its dark palette and common icons in `App.axaml`. Use the shared styles in `Styles/Controls.axaml` for cards, headings, captions, text boxes, primary actions, links and navigation. The sidebar highlights the current section. Below 1050 logical pixels it collapses to icons with tooltips. Preserve keyboard focus and text labels for status.
 
 ## Page intent
 

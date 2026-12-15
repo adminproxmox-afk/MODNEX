@@ -2,7 +2,7 @@
 
 ## Current shape
 
-The repository currently contains one Avalonia executable. `Views/MainWindow.axaml` renders the shell; `ViewModels/MainViewModel` owns simple navigation and the local demonstration brief. This is intentionally a starter, not a set of implemented subsystems. No database, service container, domain/application project split, or logging backend exists yet.
+The repository currently contains one Avalonia executable. `Views/MainWindow.axaml` renders the shell. `MainViewModel` owns navigation and the Dashboard, Projects and Games page instances. `DashboardViewModel` observes the in-memory Projects collection and shares a local demonstration brief with AI Studio. No database, service container, domain/application project split, or logging backend exists yet.
 
 ## Target boundaries
 

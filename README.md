@@ -11,7 +11,7 @@ dotnet restore src/Modnex.Launcher/Modnex.Launcher.csproj
 dotnet run --project src/Modnex.Launcher/Modnex.Launcher.csproj
 ```
 
-Use **Generate demo brief** to see an explicitly illustrative brief. Create project adds an in-memory sample entry; nothing is persisted yet.
+Open **Projects**, enter a name and press Enter or **Create project**. Dashboard shows the updated list and count. Demo projects last until the launcher closes. **Games** filters the sample Minecraft entry as you type. **Generate demo brief** creates a local example.
 
 ## Repository
 
@@ -21,7 +21,7 @@ Use **Generate demo brief** to see an explicitly illustrative brief. Create proj
 
 ## Status
 
-The app currently has one shell view; the sidebar changes the active section label and provides initial navigation affordances. Data is in memory. SQLite, provider integrations, game adapters, agent execution, workspace isolation, build/test/install pipelines, localization, and automated tests are future work. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
+The sidebar switches between eight sections and collapses to icons in narrow windows. Dashboard, Projects and Games have dedicated views and view models. Data is in memory. SQLite, provider integrations, game adapters, agent execution, workspace isolation, build/test/install pipelines, localization, and automated tests are future work. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
 
 ## Development
 

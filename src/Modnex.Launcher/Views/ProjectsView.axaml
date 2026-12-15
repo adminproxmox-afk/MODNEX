@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Modnex.Launcher.ViewModels"
+             x:Class="Modnex.Launcher.Views.ProjectsView"
+             x:DataType="vm:ProjectsViewModel">
+  <StackPanel Spacing="20">
+    <Border Classes="card">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="heading" Text="New Minecraft project"/>
+        <TextBlock Text="Demo projects are cleared when you close the launcher."
+                   Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,6,0,0">
+          <TextBox Text="{Binding ProjectName, Mode=TwoWay}" PlaceholderText="Project name"
+                   AutomationProperties.Name="Project name" VerticalContentAlignment="Center">
+            <TextBox.KeyBindings>
+              <KeyBinding Gesture="Enter" Command="{Binding CreateProjectCommand}"/>
+            </TextBox.KeyBindings>
+          </TextBox>
+          <Button Grid.Column="1" Classes="primary" Content="Create project" Command="{Binding CreateProjectCommand}"/>
+        </Grid>
+        <TextBlock Text="{Binding ErrorMessage}" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                   Foreground="#FFB2A6" TextWrapping="Wrap"/>
+        <TextBlock Text="{Binding SuccessMessage}" IsVisible="{Binding SuccessMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                   Foreground="#95E0BD" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Border>
+    <StackPanel Spacing="10">
+      <TextBlock Classes="heading" Text="Session projects"/>
+      <TextBlock IsVisible="{Binding !Projects.Count}" Text="No projects yet."
+                 Foreground="{StaticResource Muted}"/>
+      <ItemsControl ItemsSource="{Binding Projects}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Classes="card" Padding="16" Margin="0,0,0,8">
+              <StackPanel Spacing="4">
+                <TextBlock Text="{Binding}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock Text="Minecraft · Draft · Demo" Foreground="{StaticResource Muted}" FontSize="12"/>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

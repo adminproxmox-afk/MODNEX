@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Modnex.Launcher.ViewModels"
+             x:Class="Modnex.Launcher.Views.GamesView"
+             x:DataType="vm:GamesViewModel">
+  <StackPanel Spacing="14">
+    <TextBox Text="{Binding SearchText, Mode=TwoWay}" PlaceholderText="Search games…"
+             AutomationProperties.Name="Search games"/>
+    <TextBlock IsVisible="{Binding !HasMatch}" Text="No games match your search."
+               Foreground="{StaticResource Muted}"/>
+    <Border IsVisible="{Binding HasMatch}" Classes="card">
+      <StackPanel Spacing="10">
+        <TextBlock Text="{Binding GameName}" FontSize="20" FontWeight="SemiBold"/>
+        <TextBlock Text="Demonstration catalog entry" Foreground="{StaticResource Muted}"/>
+        <TextBlock Text="Modding status: adapter not implemented" Foreground="{StaticResource Warning}"/>
+        <Button Classes="primary" Content="Create project" HorizontalAlignment="Left"
+                Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).NavigateCommand}"
+                CommandParameter="Projects"/>
+      </StackPanel>
+    </Border>
+    <TextBlock Text="Add game manually · planned" Foreground="{StaticResource Muted}"/>
+  </StackPanel>
+</UserControl>

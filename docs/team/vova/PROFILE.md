@@ -12,4 +12,4 @@ Own presentation and game/pipeline internals. Coordinate with Daniil before chan
 
 ## Current repository context
 
-There is one Avalonia shell with sidebar navigation and demo brief content. The Minecraft entry is sample metadata; `MinecraftAdapterSkeleton` is nonfunctional by design. No actual project pages, game detection, build/test/install or asset pipeline exists.
+The Avalonia shell has dedicated Dashboard, Projects and Games views with shared styles, session-only projects and a searchable Minecraft sample. `MinecraftAdapterSkeleton` reports unsupported capabilities. Game detection, build/test/install and asset processing remain planned.

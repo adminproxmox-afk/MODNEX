@@ -6,7 +6,7 @@
 | Project Manager | Daniil | UI sample names only, in-memory | [project manager](modules/project-manager.md) |
 | Workspace | Daniil | No filesystem workspace service | [workspace](modules/workspace.md) |
 | AI Agent Manager / providers | Daniil | No provider integration | [AI manager](modules/ai-agent-manager.md) |
-| Prompt Engine | Daniil | Demonstration string generation in MainViewModel only | [prompt engine](modules/prompt-engine.md) |
+| Prompt Engine | Daniil | Demonstration string generation in DashboardViewModel only | [prompt engine](modules/prompt-engine.md) |
 | Skills Manager | Daniil | Static category copy only | [skills](modules/skills-manager.md) |
 | Security | Daniil | No execution; policy design only | [security](modules/security.md) |
 | Data / SQLite | Daniil | No persistence | [database design](DATABASE.md) |

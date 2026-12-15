@@ -1,6 +1,21 @@
-<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Modnex.Launcher.App" RequestedThemeVariant="Dark">
-  <Application.Styles><Fluent2Theme /></Application.Styles>
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Modnex.Launcher.App" RequestedThemeVariant="Dark">
   <Application.Resources>
-    <SolidColorBrush x:Key="Panel" Color="#171B23"/><SolidColorBrush x:Key="Muted" Color="#929BAA"/><SolidColorBrush x:Key="Accent" Color="#A78BFA"/>
+    <SolidColorBrush x:Key="CanvasBrush" Color="#101117"/>
+    <SolidColorBrush x:Key="Panel" Color="#191B24"/>
+    <SolidColorBrush x:Key="Divider" Color="#2A2D39"/>
+    <SolidColorBrush x:Key="Muted" Color="#A4A8BE"/>
+    <SolidColorBrush x:Key="Accent" Color="#BAA6FF"/>
+    <SolidColorBrush x:Key="Primary" Color="#724BD6"/>
+    <SolidColorBrush x:Key="Warning" Color="#E8C688"/>
+    <StreamGeometry x:Key="FolderIcon">M2,7 L2,5 Q2,3 4,3 L9,3 12,6 20,6 Q22,6 22,8 L22,18 Q22,20 20,20 L4,20 Q2,20 2,18 Z M2,10 L22,10</StreamGeometry>
+    <StreamGeometry x:Key="GameIcon">M8,6 L16,6 Q20,5 21,11 L22,17 Q22,21 19,19 L15,15 H9 L5,19 Q2,21 2,17 L3,11 Q4,5 8,6 Z M6,11 H10 M8,9 V13 M15,11 H15.5 M18,9 H18.5</StreamGeometry>
+    <StreamGeometry x:Key="AgentIcon">M6,7 H18 Q21,7 21,10 V17 Q21,20 18,20 H6 Q3,20 3,17 V10 Q3,7 6,7 Z M12,7 V3 M10,3 H14 M8,12 V15 M16,12 V15</StreamGeometry>
+    <StreamGeometry x:Key="CubeIcon">M12,2 L21,7 V17 L12,22 3,17 V7 Z M3,7 L12,12 21,7 M12,12 V22</StreamGeometry>
   </Application.Resources>
+  <Application.Styles>
+    <Fluent2Theme/>
+    <StyleInclude Source="avares://Modnex.Launcher/Styles/Controls.axaml"/>
+  </Application.Styles>
 </Application>
