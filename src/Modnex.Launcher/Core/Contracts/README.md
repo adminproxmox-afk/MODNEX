@@ -1,5 +1,5 @@
-# Contract skeletons
+# Shared MVP contracts
 
-The types here establish a single vocabulary for future modules. They are not wired into the current UI and have no concrete project store, provider, workspace, security, adapter, logging, or pipeline services. `MinecraftAdapterSkeleton` reports a clear limitation and deliberately does not attempt detection. Contract changes that affect another owner's module require review and an update to `docs/INTEGRATION.md`.
+See [FND-01](../../../../docs/reviews/FND-01-reconciliation.md) and [integration](../../../../docs/INTEGRATION.md) for proposed public types, validation and service responsibilities. The UI still uses in-memory samples. `MinecraftAdapterSkeleton` returns Unsupported without accessing the selected folder. The interfaces have no project store, provider, workspace, approval, logging or pipeline implementation.
 
 Initial contract owners: Daniil for Core/Project/Workspace/AI/Skills/Security/Data; Vova for Game/Mod Pipeline/Asset/UI integration. Both owners review cross-boundary changes. Work authorship remains unassigned until explicitly confirmed.

@@ -29,7 +29,7 @@ Add an interface only at a real replacement, security, or test boundary. Avoid a
 
 ## Proposed run flow
 
-UI command → use case validates project/game/provider → adapter reports capabilities → prompt engine creates preview → user approves → workspace policy creates run context → provider executes approved actions → events/artifacts are recorded → builder/tester report evidence → installer asks explicit confirmation.
+UI command → use case validates project/game/provider → adapter reports per-operation capabilities → prompt engine creates preview → user approves the revision → manager validates the binding → provider requests actions → application checks policy and executes approved actions → events/artifacts are recorded → builder/tester report evidence → installer asks explicit confirmation.
 
 Each stage returns typed outcomes and cancellation/errors. Long-running work must be asynchronous and cancellable. No provider output is trusted as a command or path.
 

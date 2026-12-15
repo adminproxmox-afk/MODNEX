@@ -1,5 +1,23 @@
 # Unassigned coordination work log
 
+## 2026-12-15 — FND-01 contract revision
+
+- Author: unconfirmed.
+- Record: [shared C# contracts and adapter checks](entries/2026-12-15-fnd-01-contracts.md).
+- FND-01 and VOV-01 remain in REVIEW. DAN-01 remains IN PROGRESS pending review of the exact DTOs.
+
+## 2026-12-15 — VOV-01 MVP scope
+
+- Author: unconfirmed.
+- Record: [MVP field review](entries/2026-12-15-vov-01-mvp-scope.md).
+- VOV-01 remains in REVIEW. FND-01 covers joint review of the proposed field types.
+
+## 2026-12-15 — VOV-01 contract proposals
+
+- Author: unconfirmed.
+- Record: [parallel reviews and shared decisions](entries/2026-12-15-vov-01-contract-review.md).
+- Proposed answers for DAN-01 and asset metadata are ready for joint review at FND-01.
+
 ## 2026-12-15 — Dashboard and shared styles
 
 - Author: unconfirmed.

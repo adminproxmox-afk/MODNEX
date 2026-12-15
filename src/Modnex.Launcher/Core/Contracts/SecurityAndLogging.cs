@@ -1,3 +1,6 @@
+using System.Collections.Immutable;
+using System.Text.Json.Serialization;
+
 namespace Modnex.Launcher.Core.Contracts;
 
 public sealed record LauncherConfiguration(string ProjectsRoot, string PreferredLanguage, string Theme);
@@ -20,9 +23,24 @@ public interface IApplicationEventSink
     Task PublishAsync(LauncherEvent appEvent, CancellationToken cancellationToken);
 }
 
-public enum RequestedOperationKind { ReadFile, WriteFile, ExecuteProcess, NetworkAccess, InstallMod, DeleteFile }
-public sealed record ApprovalRequest(Guid RunId, RequestedOperationKind Kind, string Target, string Rationale);
-public sealed record ApprovalDecision(bool Approved, string? Reason);
+public enum RequestedOperationKind { ReadFile = 1, WriteFile, ExecuteProcess, NetworkAccess, InstallMod, DeleteFile }
+
+public sealed record ToolRequest(
+    OperationScope Scope, RequestedOperationKind Kind, string Target, ImmutableArray<string> Arguments);
+
+public sealed record ApprovalRequest(ToolRequest Action, DateTimeOffset ExpiresAtUtc, string Rationale)
+{
+    [JsonIgnore]
+    public string Digest => ContractHash.Compute(new { SchemaVersion = 1, Action, ExpiresAtUtc });
+}
+
+public sealed record ApprovalDecision(Guid ApprovalId, string RequestDigest, bool Approved, string? Reason)
+{
+    // The executor also checks the trusted approval record, current policy and replay state.
+    public bool Matches(ApprovalRequest request, DateTimeOffset now) =>
+        Approved && ApprovalId != Guid.Empty && now < request.ExpiresAtUtc &&
+        Enum.IsDefined(request.Action.Kind) && RequestDigest == request.Digest;
+}
 
 public interface IOperationApproval
 {
@@ -31,7 +49,8 @@ public interface IOperationApproval
 
 public interface IOperationJournal
 {
-    Task RecordAsync(Guid runId, string actor, string operation, string outcome, DateTimeOffset occurredAt, CancellationToken cancellationToken);
+    Task RecordAsync(OperationScope scope, string actor, RequestedOperationKind kind, string requestDigest,
+        string outcome, DateTimeOffset occurredAt, CancellationToken cancellationToken);
 }
 
 public interface IAppLogger

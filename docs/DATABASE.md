@@ -6,7 +6,7 @@ There is no database in the current build; all sample state is in memory and is 
 
 - `Games`: id, stable key, display name, registry source, created/updated timestamps.
 - `GameInstallations`: game id, user-selected path, edition/version, detected-at, detection confidence; paths are local and sensitive.
-- `Projects`: id, name, game id, description, workspace path, status, timestamps.
+- `Projects`: id, name, game target, description, optional workspace ID, status, timestamps. Store the selected root in a local workspace record. The earlier SQL proposal requires reconciliation at DAN-03.
 - `Tasks`: id, project id, user prompt, structured brief, provider key, status, timestamps.
 - `AgentRuns`: task id, provider/version, start/end, outcome, consent record reference.
 - `Artifacts`: run id, relative path, kind, hash, size, provenance.
