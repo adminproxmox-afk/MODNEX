@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Modnex.Launcher.GameSystems;
 
 namespace Modnex.Launcher.ViewModels;
 
@@ -12,7 +13,7 @@ public partial class MainViewModel : ViewModelBase
 
     public MainViewModel()
     {
-        DashboardPage = new DashboardViewModel(ProjectsPage.Projects, GamesPage.GameName);
+        DashboardPage = new DashboardViewModel(ProjectsPage.Projects, GameRegistry.Minecraft.Metadata.Name);
     }
 
     public bool IsDashboard => CurrentPage == "Dashboard";
@@ -31,6 +32,8 @@ public partial class MainViewModel : ViewModelBase
     };
     partial void OnCurrentPageChanged(string value)
     {
+        if (IsGames)
+            GamesPage.Refresh();
         OnPropertyChanged(nameof(PageDescription));
         OnPropertyChanged(nameof(IsDashboard)); OnPropertyChanged(nameof(IsGames)); OnPropertyChanged(nameof(IsProjects));
         OnPropertyChanged(nameof(IsStudio)); OnPropertyChanged(nameof(IsAgents)); OnPropertyChanged(nameof(IsSkills));

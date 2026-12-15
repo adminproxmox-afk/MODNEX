@@ -1,5 +1,11 @@
 # Unassigned coordination work log
 
+## 2026-12-15 — Game registry and version checks
+
+- Author: unconfirmed.
+- Record: [VOV-05 registry, Games UI and tests](entries/2026-12-15-vov-05-game-registry.md).
+- VOV-05 in REVIEW. The launcher compares Minecraft and Forge versions without inspecting installations.
+
 ## 2026-12-15 — Reproducible Forge sample
 
 - Author: unconfirmed.

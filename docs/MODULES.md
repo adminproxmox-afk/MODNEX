@@ -10,8 +10,8 @@
 | Skills Manager | Daniil | Static category copy only | [skills](modules/skills-manager.md) |
 | Security | Daniil | No execution; policy design only | [security](modules/security.md) |
 | Data / SQLite | Daniil | No persistence | [database design](DATABASE.md) |
-| Game Registry | Vova | One Minecraft demo label; no registry | [game registry](modules/game-registry.md) |
-| Minecraft adapter | Vova | Explicitly nonfunctional skeleton | [Minecraft](modules/minecraft-adapter.md) |
+| Game Registry | Vova | Local catalog, version comparison and per-operation reports | [game registry](modules/game-registry.md) |
+| Minecraft adapter | Vova | Demo capability reports only, discovery unavailable | [Minecraft](modules/minecraft-adapter.md) |
 | Mod pipeline | Vova | No build/test/install operations | [pipeline](modules/mod-pipeline.md) |
 | UI | Vova | Single Avalonia shell, sections and demo content | [UI](modules/ui.md) |
 | Asset pipeline | Vova | No asset tools or file processing | [assets](modules/asset-pipeline.md) |

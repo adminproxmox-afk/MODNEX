@@ -5,20 +5,31 @@ namespace Modnex.Launcher.ViewModels;
 
 public partial class GamesViewModel : ViewModelBase
 {
-    public string GameName => "Minecraft";
-    public static string PlannedTargetLabel
+    private readonly GameCardViewModel[] cards;
+
+    public GamesViewModel() : this(GameRegistry.BuiltIn) { }
+
+    public GamesViewModel(GameRegistry registry)
     {
-        get
-        {
-            var target = MinecraftAdapterSkeleton.PlannedTarget;
-            return $"Planned target · Java Edition {target.GameVersion} · Forge {target.Loader.Version}";
-        }
+        cards = registry.Games.Select(game => new GameCardViewModel(registry, game)).ToArray();
     }
 
+    public static string PlannedTargetLabel => GameCardViewModel.TargetLabel(GameRegistry.Minecraft);
+
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(VisibleGames))]
     [NotifyPropertyChangedFor(nameof(HasMatch))]
     private string? searchText;
 
-    public bool HasMatch =>
-        GameName.Contains(SearchText?.Trim() ?? string.Empty, StringComparison.OrdinalIgnoreCase);
+    public IEnumerable<GameCardViewModel> VisibleGames => cards.Where(card =>
+        card.Name.Contains(SearchText?.Trim() ?? string.Empty, StringComparison.OrdinalIgnoreCase));
+
+    public bool HasMatch => VisibleGames.Any();
+
+    public void Refresh()
+    {
+        foreach (var card in cards)
+            if (card.CheckCommand.CanExecute(null))
+                card.CheckCommand.Execute(null);
+    }
 }

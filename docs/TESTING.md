@@ -1,6 +1,15 @@
 # Testing strategy
 
-No automated tests exist in this foundation yet. Do not interpret a successful build as behavioral validation.
+## Game registry checks
+
+From the repository root with .NET 10, run the [console checks](../tests/GameRegistry.Checks/Program.cs) directly. They use the launcher project and add no package dependencies. A failed check exits with a nonzero code.
+
+```powershell
+dotnet build Modnex.slnx
+dotnet run --project tests/GameRegistry.Checks --no-build
+```
+
+These cover registry integrity, the Minecraft target matrix, unsupported versions, missing adapters, malformed reports, cancellation and comparison state in the Games view model. They do not launch a game or exercise the installer.
 
 ## Planned layers
 

@@ -11,17 +11,18 @@ dotnet restore src/Modnex.Launcher/Modnex.Launcher.csproj
 dotnet run --project src/Modnex.Launcher/Modnex.Launcher.csproj
 ```
 
-Open **Projects**, enter a name and press Enter or **Create project**. Dashboard shows the updated list and count. Demo projects last until the launcher closes. **Games** filters the sample Minecraft entry as you type. **Generate demo brief** creates a local example.
+Open **Projects**, enter a name and press Enter or **Create project**. Dashboard shows the updated list and count. Demo projects last until the launcher closes. **Games** searches the local catalog. Edit Minecraft and Forge versions and select **Check compatibility** to see the status of each operation. **Generate demo brief** creates a local example.
 
 ## Repository
 
 - `src/Modnex.Launcher/` — Avalonia desktop app and MVVM presentation layer.
+- `tests/GameRegistry.Checks/` — [registry and version comparison checks](docs/TESTING.md).
 - `docs/` — product, architecture, safety, and delivery notes.
 - `docs/decisions/` — architecture decision records.
 
 ## Status
 
-The sidebar switches between eight sections and collapses to icons in narrow windows. Dashboard, Projects and Games have dedicated views and view models. Data is in memory. SQLite, provider integrations, game adapters, agent execution, workspace isolation, build/test/install pipelines, localization, and automated tests are future work. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
+The sidebar switches between eight sections and collapses to icons in narrow windows. Dashboard, Projects and Games have dedicated views and view models. Data is in memory. The [Minecraft adapter](docs/modules/minecraft-adapter.md) reports compatibility only. SQLite, provider integrations, game discovery, agent execution, workspace isolation, launcher build/test/install pipelines and localization are future work. Read [the roadmap](docs/ROADMAP.md) before treating any planned capability as available.
 
 ## Development
 

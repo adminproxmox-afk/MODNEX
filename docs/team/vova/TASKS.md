@@ -6,7 +6,7 @@
 | VOV-02 | Split shell into dedicated section views/view models | P0 | IN PROGRESS | UI architecture review | Every nav section has relevant content and interaction/empty states |
 | VOV-03 | [Java Edition 1.20.1 with Forge](../../reviews/VOV-03-minecraft-target.md) | P0 | REVIEW | GAME-01 joint review | Confirm Forge 47.4.28 and the first client layout against the matrix |
 | VOV-04 | [Forge project fixture and reproducible build](../../../fixtures/forge-1.20.1/README.md) | P1 | REVIEW | VOV-03, contract review | Compare clean builds and inspect the remapped JAR. Client validation remains open |
-| VOV-05 | Design game registry and adapter capability reporting | P1 | BACKLOG | VOV-01, VOV-03 | Versioned capability metadata and unsupported case tests defined |
+| VOV-05 | [Game registry and adapter capability reporting](../../modules/game-registry.md) | P1 | REVIEW | VOV-01, VOV-03 | Versioned catalog, per-operation reports, UI comparison and [unsupported case checks](../../TESTING.md) |
 | VOV-06 | Define asset manifest/provenance model | P2 | BACKLOG | VOV-01 | Formats, license/provenance and storage rules reviewed |
 
 The [FND-01 revision](../../reviews/FND-01-reconciliation.md) implements the VOV-01 contract proposal and updates the Minecraft skeleton. Exact signatures await joint review. VOV-03 records the chosen Minecraft target and VOV-06 owns asset provenance.

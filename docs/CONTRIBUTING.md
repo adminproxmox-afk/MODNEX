@@ -16,4 +16,4 @@ dotnet build src/Modnex.Launcher/Modnex.Launcher.csproj
 dotnet run --project src/Modnex.Launcher/Modnex.Launcher.csproj
 ```
 
-Automated test projects and CI are not set up yet; add them alongside the first persisted use case rather than claiming coverage prematurely.
+Run the [game registry checks](TESTING.md) for changes to the catalog, adapter or version comparison. CI is still pending.

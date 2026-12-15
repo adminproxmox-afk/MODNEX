@@ -9,16 +9,25 @@ public sealed class MinecraftAdapterSkeleton : IGameAdapter
         "minecraft", "java", "1.20.1", new LoaderSelection(LoaderState.Selected, "forge", "47.4.28"));
 
     public string GameKey => PlannedTarget.GameKey;
-    public string AdapterVersion => "0.0.1-demo";
+    public string AdapterVersion => "0.0.2-demo";
 
     public Task<GameCapabilities> GetCapabilitiesAsync(
         GameTarget target, GameOperation operation, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        var planned = target == PlannedTarget && operation is GameOperation.Build or GameOperation.Test or GameOperation.Install;
+        var limitation = operation switch
+        {
+            GameOperation.Build => "The Forge sample builds outside the launcher.",
+            GameOperation.Test => "The packaged mod still needs a client check.",
+            GameOperation.Install => "Installation and rollback are unavailable.",
+            _ => null
+        };
+        var planned = target == PlannedTarget && limitation is not null;
         var diagnostic = planned
-            ? new Diagnostic("minecraft.planned", DiagnosticSeverity.Info, $"{operation} is planned and unavailable.")
-            : new Diagnostic("minecraft.unsupported", DiagnosticSeverity.Warning, "Unsupported Minecraft target or operation.");
+            ? new Diagnostic("minecraft.planned", DiagnosticSeverity.Info, limitation!)
+            : new Diagnostic("minecraft.unsupported", DiagnosticSeverity.Warning,
+                limitation is null ? "Unknown operation." :
+                $"Requires Java Edition {PlannedTarget.GameVersion} and Forge {PlannedTarget.Loader.Version}.");
 
         return Task.FromResult(new GameCapabilities(
             target, operation, planned ? CapabilitySupportState.Planned : CapabilitySupportState.Unsupported, AdapterVersion,
