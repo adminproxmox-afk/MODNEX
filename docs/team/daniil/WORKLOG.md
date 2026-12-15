@@ -60,3 +60,10 @@
 - Record: [DAN-05 threat model](entries/2026-12-15-dan05-workspace-agent-threat-model.md).
 - Result: documented trust boundaries, threats, required mitigations, residual risks and staged release gates. Status is REVIEW pending joint review; no runtime controls were implemented.
 - Checks: documentation links and diff reviewed; `git diff --check` result recorded in the task entry. No build or tests run for this documentation-only task.
+
+## 2026-12-15 — DAN-06 provider run/session contract
+
+- Task owner: Daniil (confirmed in chat); contract and documentation edits prepared in assistant session, not attributed as human-authored.
+- Record: [DAN-06 run/session contract](entries/2026-12-15-dan06-agent-run-session.md).
+- Result: defined ordered one-shot events, terminal result authority, cooperative cancellation, typed failures and redaction rules. Resume is deferred; durable redacted event/run storage gates production providers. Status is REVIEW pending joint review.
+- Checks: solution build and schema draft validation are recorded in the task entry. No tests run.

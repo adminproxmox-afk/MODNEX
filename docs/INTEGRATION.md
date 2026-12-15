@@ -51,6 +51,7 @@ All types are in `src/Modnex.Launcher/Core/Contracts/`:
 - **Capabilities/discovery:** `GameCapabilities` is evidence for one exact target/operation and carries adapter/schema versions, timestamp, limitations and structured diagnostics. Optional `IGameInstallationDiscovery` accepts only a `GameDiscoveryRequest` with `IReadOnlyDirectoryScope`.
 - **Brief/skills:** `TaskBrief` separates user-editable constraints from enforced constraints. `ApprovedBriefSnapshot` pins brief plus resolved context by ID/revision/hash. Skill references include source, version, content hash and trust state.
 - **Agent/security:** `AgentRunRequest` carries the approved snapshot and workspace ID. The manager creates a run ID and returns an `AgentRunSession`. Raw provider tool calls are untrusted; the manager validates them and creates scoped `AgentToolRequest`s with operation IDs/digests. An `ApprovalGrant` binds approval to the exact operation/digest/expiry.
+- **Agent lifecycle (DAN-06):** the one-shot session stream is single-consumer, ordered by manager-assigned per-run sequence, and ends with exactly one terminal event; `Completion` is authoritative and resolves after stream end. `CancelAsync` is idempotent and cooperative. Typed `AgentFailureCode` plus sanitized host-authored text represents expected failures. Resume is deferred; durable redacted run/event storage is a prerequisite for production providers.
 - **Pipeline:** `BuildRequest`, `TestRequest` and `InstallRequest` are separate. `PipelineResult` contains operation ID, terminal status, diagnostics and artifact references. Test and install have stage-specific result/evidence types.
 
 ## Contract rules
@@ -63,7 +64,7 @@ All types are in `src/Modnex.Launcher/Core/Contracts/`:
 - `PipelineStatus` is terminal: Succeeded, Failed, Cancelled, Denied or Unsupported. Running/AwaitingApproval are progress states, not terminal results.
 - Artifact identity includes SHA-256. Test/install consume the reviewed artifact ID and matching hash, not a mutable path alone.
 - Installation consent binds to exact artifact, destination and change-plan digest. Rollback state is recorded separately from operation outcome.
-- The first run stream is one-shot; persistence/resume is deferred. Run and event storage is required before production provider execution.
+- The first run stream is one-shot and not resumable. Run/event persistence is required before production provider execution; no provider, persistence or resume implementation exists.
 - Skills and provider output never add permissions. Tool requests are validated and authorized independently.
 
 ## Open items left for follow-up
@@ -71,7 +72,7 @@ All types are in `src/Modnex.Launcher/Core/Contracts/`:
 - VOV-03: choose the first Minecraft edition, game version, loader and installation layout.
 - DAN-02/DAN-03: startup/configuration/logging and SQLite decisions are recorded. DAN-04 implements project metadata persistence. Dashboard/Projects integration is in joint review; workspace persistence remains future work.
 - DAN-05: [threat model prepared for joint review](SECURITY_THREAT_MODEL.md); approval policy defaults, Windows path/reparse-point behavior and isolation remain implementation gates. No enforcement exists yet.
-- DAN-06: decide run/event persistence, provider error mapping and whether/when resume is needed.
+- DAN-06: contract decisions recorded in [AI Agents](AI_AGENTS.md); implementation of durable redacted run/event persistence, retention and tests remains open. Resume is deferred.
 - VOV-04/VOV-05: implement a real adapter and reproducible pipeline fixture, then test the verification cases in the owner reviews.
 - VOV-06: define full asset license/provenance model; intentionally excluded from this contract slice.
 

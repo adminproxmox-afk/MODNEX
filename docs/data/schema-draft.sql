@@ -86,16 +86,20 @@ CREATE TABLE agent_runs (
     started_at_utc TEXT NOT NULL,
     completed_at_utc TEXT,
     outcome_summary TEXT,
+    failure_json TEXT,
     FOREIGN KEY (brief_id, brief_revision) REFERENCES brief_snapshots(brief_id, revision)
 );
 
 CREATE TABLE agent_events (
     event_id TEXT PRIMARY KEY,
     run_id TEXT NOT NULL REFERENCES agent_runs(run_id) ON DELETE CASCADE,
+    sequence_number INTEGER NOT NULL CHECK (sequence_number > 0),
     occurred_at_utc TEXT NOT NULL,
     kind TEXT NOT NULL,
     safe_message TEXT NOT NULL,
-    sanitized_payload_json TEXT
+    failure_json TEXT,
+    sanitized_payload_json TEXT,
+    UNIQUE (run_id, sequence_number)
 );
 
 CREATE TABLE operations (
@@ -169,5 +173,5 @@ CREATE TABLE preferences (
 
 CREATE INDEX ix_projects_status ON projects(status);
 CREATE INDEX ix_runs_project_started ON agent_runs(project_id, started_at_utc);
-CREATE INDEX ix_events_run_time ON agent_events(run_id, occurred_at_utc);
+CREATE INDEX ix_events_run_sequence ON agent_events(run_id, sequence_number);
 CREATE INDEX ix_operations_project_started ON operations(project_id, started_at_utc);
