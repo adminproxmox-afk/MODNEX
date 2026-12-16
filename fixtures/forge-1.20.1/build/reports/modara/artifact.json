@@ -1,0 +1,8 @@
+{
+    "kind": "jar",
+    "relativePath": "build\\libs\\modara_sample-1.0.0.jar",
+    "sha256": "e96c7656bef59f064e81b29292a4e5264bd8950226c5e8a6edf62404c90a66a2",
+    "sizeBytes": 2574,
+    "minecraftVersion": "1.20.1",
+    "forgeVersion": "47.4.28"
+}
