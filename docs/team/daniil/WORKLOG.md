@@ -86,3 +86,10 @@
 - Record: [Code readability pass](entries/2026-12-15-code-readability-pass.md).
 - Result: applied `dotnet format` to the solution's C# sources/tests. Only whitespace and line layout changed; behavior and product scope were not changed.
 - Checks: `dotnet test --solution Modnex.slnx --no-restore` passed all 13 tests; `dotnet format Modnex.slnx --verify-no-changes --no-restore` passed; `git diff --check` passed (line-ending conversion warnings only).
+
+## 2026-12-16 — MODNEX-Vova project integration
+
+- Task owner: Daniil (active project assignment); integration prepared in assistant session and not attributed as human-authored.
+- Record: [MODNEX-Vova integration](entries/2026-12-16-modnex-vova-integration.md).
+- Result: integrated Vova UI, game catalog, asset manifest/editor, checks, and Forge sample into the root project; added tested pipeline preflight validation. The conflicting alternate pipeline contract was retained only in the incoming reference folder; root contracts remain canonical. both owners reviewed the integrated foundation per Daniil's report.
+- Checks: solution build passed with 0 warnings/errors; 18 xUnit tests and all 181 executable registry/asset/UI checks passed. Fixture passed clean Java 17 verifyMod; the JAR hash matched its artifact report.

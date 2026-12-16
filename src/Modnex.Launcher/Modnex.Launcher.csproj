@@ -11,6 +11,9 @@
     <Folder Include="Models\" />
     <AvaloniaResource Include="Assets\**" />
     <EmbeddedResource Include="Infrastructure\Data\Migrations\*.sql" />
+    <EmbeddedResource Include="AssetPipeline\sample.manifest.json" LogicalName="sample.manifest.json" />
+    <EmbeddedResource Include="..\..\docs\UI_UX.md;..\..\docs\MOD_PIPELINE.md;..\..\docs\SECURITY.md;..\..\docs\modules\asset-pipeline.md"
+                      LogicalName="guide.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,0 +1,139 @@
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+import java.util.jar.JarFile
+
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+group = 'modara.sample'
+version = mod_version
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    runs {
+        client {
+            workingDirectory project.file('run')
+            mods {
+                modara_sample {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+tasks.named('processResources') {
+    def metadata = [minecraft_version: minecraft_version, forge_version: forge_version, mod_version: mod_version]
+    inputs.properties metadata
+    filesMatching('META-INF/mods.toml') {
+        expand metadata
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar') {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    finalizedBy 'reobfJar'
+}
+
+def validateDependencyRanges = { String metadata, Map<String, String> expectedDependencies ->
+    def dependencyBlocks = []
+    def currentBlock = null
+    metadata.readLines().each { line ->
+        def trimmed = line.trim()
+        if (trimmed == '[[dependencies.modara_sample]]') {
+            currentBlock = [:]
+            dependencyBlocks << currentBlock
+        } else if (trimmed.startsWith('[[') || trimmed.startsWith('[')) {
+            currentBlock = null
+        } else if (currentBlock != null) {
+            def match = line =~ /^\s*(modId|versionRange)\s*=\s*"([^"]*)"\s*$/
+            if (match.matches()) {
+                def key = match[0][1]
+                if (currentBlock.containsKey(key)) {
+                    throw new GradleException("Duplicate ${key} in dependency block")
+                }
+                currentBlock[key] = match[0][2]
+            }
+        }
+    }
+
+    if (dependencyBlocks.size() != expectedDependencies.size()) {
+        throw new GradleException('Unexpected mods.toml dependency block count')
+    }
+    expectedDependencies.each { modId, versionRange ->
+        def matches = dependencyBlocks.findAll { it.modId == modId && it.versionRange == versionRange }
+        if (matches.size() != 1) {
+            throw new GradleException("Missing or mismatched ${modId} dependency version range")
+        }
+    }
+}
+
+tasks.register('verifyMod') {
+    group = 'verification'
+    description = 'Inspect the remapped sample JAR and report its SHA-256.'
+    dependsOn 'reobfJar'
+    def archive = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    def report = layout.buildDirectory.file('reports/modara/artifact.json')
+    inputs.file(archive)
+    outputs.file(report)
+    doLast {
+        def jarFile = archive.get().asFile
+        def output = report.get().asFile
+        output.delete()
+        new JarFile(jarFile).withCloseable { jar ->
+            ['modara/sample/ModaraSample.class', 'modara/sample/ModaraSample$ClientEvents.class',
+             'META-INF/mods.toml', 'pack.mcmeta'].each { path ->
+                if (!jar.getEntry(path)?.size) {
+                    throw new GradleException("Missing or empty JAR entry: ${path}")
+                }
+            }
+            def metadata = jar.getInputStream(jar.getEntry('META-INF/mods.toml')).getText('UTF-8')
+            def lines = metadata.readLines()
+            if (!lines.contains('modId="modara_sample"') || !lines.contains('clientSideOnly=true')
+                || !lines.contains("version=\"${mod_version}\"".toString())) {
+                throw new GradleException('Missing expected mods.toml mod fields')
+            }
+            def expectedDependencies = [forge: "[${forge_version}]".toString(), minecraft: "[${minecraft_version}]".toString()]
+            validateDependencyRanges(metadata, expectedDependencies)
+
+            def swappedRanges = metadata
+                .replace("versionRange=\"[${forge_version}]\"".toString(), 'versionRange="[__SWAPPED__]"')
+                .replace("versionRange=\"[${minecraft_version}]\"".toString(), "versionRange=\"[${forge_version}]\"".toString())
+                .replace('versionRange="[__SWAPPED__]"', "versionRange=\"[${minecraft_version}]\"".toString())
+            def rejectedSwappedRanges = false
+            try {
+                validateDependencyRanges(swappedRanges, expectedDependencies)
+            } catch (GradleException) {
+                rejectedSwappedRanges = true
+            }
+            if (!rejectedSwappedRanges) {
+                throw new GradleException('Dependency validator accepted swapped game and Forge ranges')
+            }
+            if (metadata.contains('${')) {
+                throw new GradleException('Unresolved placeholder in mods.toml')
+            }
+        }
+        def hash = MessageDigest.getInstance('SHA-256').digest(jarFile.bytes).encodeHex().toString()
+        def artifact = [kind: 'jar', relativePath: relativePath(jarFile), sha256: hash,
+                        sizeBytes: jarFile.length(), minecraftVersion: minecraft_version, forgeVersion: forge_version]
+        output.parentFile.mkdirs()
+        output.setText(JsonOutput.prettyPrint(JsonOutput.toJson(artifact)) + '\n', 'UTF-8')
+        logger.lifecycle("${artifact.relativePath} SHA-256 ${hash}")
+    }
+}
+
+tasks.named('check') {
+    dependsOn 'verifyMod'
+}

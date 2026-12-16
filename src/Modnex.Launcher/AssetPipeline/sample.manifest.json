@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "relativePath": "textures/item/cloud_fiber.png",
+      "kind": "Texture",
+      "origin": "Original",
+      "source": "Sample palette study",
+      "attribution": "Example artist",
+      "license": "LicenseRef-Demo",
+      "sourceSha256": "e31323555b7fae3a73e436adcd0455c19257df74c0f75d47f1722ab06cd2c832",
+      "importSettings": "Preserve alpha",
+      "history": [
+        {
+          "tool": "Sample resizer",
+          "version": "1.0",
+          "settings": "16 x 16, nearest neighbour",
+          "outputSha256": "2ce441959fafc36bd01ed21acea15ef19f3a31589558da199962669e75e6011e"
+        }
+      ]
+    },
+    {
+      "relativePath": "models/item/cloud_fiber.json",
+      "kind": "Model",
+      "origin": "Generated",
+      "source": "Example generator v1, sample run 3",
+      "attribution": "Example designer",
+      "license": null,
+      "sourceSha256": "8888aac7fc1d452a907b4cda800917d3933019fcd419f0bd7a6d9fbaedce4999",
+      "importSettings": "Keep model coordinates",
+      "history": []
+    },
+    {
+      "relativePath": "sounds/cloud_chime.ogg",
+      "kind": "Sound",
+      "origin": "ThirdParty",
+      "source": "https://example.org/demo/cloud-chime",
+      "attribution": "Example sound studio",
+      "license": "LicenseRef-Demo",
+      "sourceSha256": "5b72411804b1320ec5c11f62826296c73b89ead1341e0d8d68628709ce7593e3",
+      "importSettings": "Keep original channels",
+      "history": []
+    }
+  ]
+}

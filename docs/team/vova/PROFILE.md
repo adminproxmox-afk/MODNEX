@@ -12,4 +12,4 @@ Own presentation and game/pipeline internals. Coordinate with Daniil before chan
 
 ## Current repository context
 
-There is one Avalonia shell with sidebar navigation and demo brief content. The Minecraft entry is sample metadata; `MinecraftAdapterSkeleton` is nonfunctional by design. No actual project pages, game detection, build/test/install or asset pipeline exists.
+The root project now includes the supplied dedicated UI sections, a local game catalog, session asset manifest/editor, and standalone Forge sample. Both owners reviewed the integrated foundation per Daniil's report. Minecraft reports only Planned capability; no installation discovery or launcher build/test/install service exists. Incoming folder authorship is not independently verified.

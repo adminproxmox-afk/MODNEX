@@ -25,7 +25,32 @@ public sealed record GameCapabilities(
     string CapabilitySchemaVersion,
     DateTimeOffset CheckedAtUtc,
     IReadOnlyList<string> Limitations,
-    IReadOnlyList<Diagnostic> Diagnostics);
+    IReadOnlyList<Diagnostic> Diagnostics)
+{
+    public const string CurrentSchemaVersion = "1";
+
+    public bool IsVerifiedFor(GameTarget target, GameOperation operation, string currentAdapterVersion) =>
+        ReportId != Guid.Empty
+        && Support == CapabilitySupportState.Verified
+        && Target == target
+        && IsExecutableTarget(target)
+        && Operation == operation
+        && Enum.IsDefined(operation)
+        && !string.IsNullOrWhiteSpace(currentAdapterVersion)
+        && string.Equals(AdapterVersion, currentAdapterVersion, StringComparison.Ordinal)
+        && string.Equals(CapabilitySchemaVersion, CurrentSchemaVersion, StringComparison.Ordinal)
+        && CheckedAtUtc != default
+        && CheckedAtUtc.Offset == TimeSpan.Zero;
+
+    private static bool IsExecutableTarget(GameTarget target) =>
+        !string.IsNullOrWhiteSpace(target.GameKey)
+        && !string.IsNullOrWhiteSpace(target.Edition)
+        && !string.IsNullOrWhiteSpace(target.GameVersion)
+        && target.Loader is not null
+        && target.Loader.State != LoaderState.Unspecified
+        && (target.Loader.State == LoaderState.NotApplicable
+            || target.Loader.State == LoaderState.Selected && !string.IsNullOrWhiteSpace(target.Loader.Key));
+}
 
 public interface IReadOnlyDirectoryScope
 {
@@ -42,6 +67,7 @@ public sealed record GameDiscoveryResult(GameDiscoveryOutcome Outcome, IReadOnly
 public interface IGameAdapter
 {
     string GameKey { get; }
+    string AdapterVersion { get; }
     Task<GameCapabilities> GetCapabilitiesAsync(GameTarget target, GameOperation operation, CancellationToken cancellationToken);
 }
 

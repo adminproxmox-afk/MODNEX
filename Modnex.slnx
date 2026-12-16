@@ -4,5 +4,8 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Modnex.Launcher.Tests/Modnex.Launcher.Tests.csproj" />
+    <Project Path="tests/GameRegistry.Checks/GameRegistry.Checks.csproj" />
+    <Project Path="tests/AssetManifest.Checks/AssetManifest.Checks.csproj" />
+    <Project Path="tests/Ui.Checks/Ui.Checks.csproj" />
   </Folder>
 </Solution>

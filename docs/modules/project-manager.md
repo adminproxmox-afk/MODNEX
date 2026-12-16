@@ -1,7 +1,7 @@
 # Project Manager
 
 - Owner: Daniil.
-- Current: `Core/Projects/ProjectManager` validates project metadata and status transitions; `Infrastructure/Data/SqliteProjectRepository` persists project records. The Dashboard and Projects page now load/create/update through `IProjectManager`; shared UI integration is awaiting Vova review. No project folders are created.
+- Current: `Core/Projects/ProjectManager` validates project metadata and status transitions; `Infrastructure/Data/SqliteProjectRepository` persists project records. The Dashboard and Projects page load/create/update through `IProjectManager`; both owners reviewed the integration per Daniil's report. No project folders are created.
 - Approved contract direction: `ModProject` carries a `GameTarget` and nullable `WorkspaceId`. A draft without a valid workspace may be saved; execution requires a current binding.
 - Types: `ModProject`, `ProjectStatus`, `CreateProjectRequest`, `UpdateProjectMetadataRequest`, `IProjectManager` in `Core/Contracts/Projects.cs`.
 - Depends on: Workspace Manager binding lookup and data/migration decisions.

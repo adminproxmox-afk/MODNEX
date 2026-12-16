@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Modnex.Launcher.ViewModels"
+             xmlns:views="using:Modnex.Launcher.Views"
+             x:Class="Modnex.Launcher.Views.ProjectsView"
+             x:DataType="vm:ProjectsViewModel">
+  <Panel>
+    <StackPanel IsVisible="{Binding !ShowingAssets}" Spacing="20">
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="heading" Text="{Binding ProjectFormTitle}"/>
+          <TextBlock Text="{x:Static vm:GamesViewModel.PlannedTargetLabel}" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding StorageMessage}"
+                     Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,6,0,0">
+            <TextBox Text="{Binding ProjectName, Mode=TwoWay}" PlaceholderText="Project name"
+                     AutomationProperties.Name="Project name" VerticalContentAlignment="Center"
+                     IsEnabled="{Binding !IsBusy}">
+              <TextBox.KeyBindings>
+                <KeyBinding Gesture="Enter" Command="{Binding SaveProjectCommand}"/>
+              </TextBox.KeyBindings>
+            </TextBox>
+            <Button Grid.Column="1" Classes="primary" Content="{Binding SaveButtonText}"
+                    Command="{Binding SaveProjectCommand}" IsEnabled="{Binding !IsBusy}"/>
+          </Grid>
+          <TextBox Text="{Binding ProjectDescription, Mode=TwoWay}" PlaceholderText="Description (optional)"
+                   AutomationProperties.Name="Project description" AcceptsReturn="True" Height="72"
+                   TextWrapping="Wrap"/>
+          <Button Classes="link" Content="Cancel edit" HorizontalAlignment="Left"
+                  IsVisible="{Binding IsEditingProject}" Command="{Binding CancelEditCommand}"/>
+          <TextBlock Text="{Binding ErrorMessage}" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                     Foreground="#FFB2A6" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding SuccessMessage}" IsVisible="{Binding SuccessMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                     Foreground="#95E0BD" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+      <StackPanel Spacing="10">
+        <TextBlock Classes="heading" Text="Projects"/>
+        <TextBlock IsVisible="{Binding HasNoProjects}" Text="No projects yet."
+                   Foreground="{StaticResource Muted}"/>
+        <TextBlock IsVisible="{Binding IsBusy}" Classes="caption" Text="Loading projects…"/>
+        <TextBlock IsVisible="{Binding IsProjectLoadFailed}" Foreground="#FFB2A6" TextWrapping="Wrap"
+                   Text="{Binding ProjectStatusMessage}"/>
+        <ItemsControl ItemsSource="{Binding Projects}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Classes="card" Padding="16" Margin="0,0,0,8">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                  <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock Text="Draft · workspace not bound" Foreground="{StaticResource Muted}" FontSize="12"/>
+                  </StackPanel>
+                  <Button Grid.Column="1" Classes="link" Content="Edit" VerticalAlignment="Center"
+                          Command="{Binding $parent[views:ProjectsView].((vm:ProjectsViewModel)DataContext).EditProjectCommand}"
+                          CommandParameter="{Binding}"/>
+                  <Button Grid.Column="2" Classes="link" Content="Assets →" VerticalAlignment="Center"
+                          Command="{Binding $parent[views:ProjectsView].((vm:ProjectsViewModel)DataContext).OpenAssetsCommand}"
+                          CommandParameter="{Binding}"/>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </StackPanel>
+    <Border IsVisible="{Binding ShowingAssets}">
+      <views:ProjectAssetsView DataContext="{Binding SelectedAssets}"/>
+    </Border>
+  </Panel>
+</UserControl>

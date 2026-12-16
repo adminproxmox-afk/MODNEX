@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Modnex.Launcher.ViewModels"
+             x:Class="Modnex.Launcher.Views.DocumentationView"
+             x:DataType="vm:DocumentationViewModel">
+  <StackPanel Spacing="14">
+    <TextBox PlaceholderText="Search guides…" AutomationProperties.Name="Search guides" Text="{Binding Search, Mode=TwoWay}"/>
+    <TextBlock Classes="caption" Text="Use Ctrl+1 through Ctrl+8 to switch sections in sidebar order. Full guides are available offline."/>
+    <TextBlock Classes="caption" Text="No guides match your search." IsVisible="{Binding !HasResults}"/>
+    <ItemsControl ItemsSource="{Binding Results}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:GuideTopic">
+          <Border Classes="card" Margin="0,0,0,12">
+            <StackPanel Spacing="10">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <TextBlock Classes="heading" Text="{Binding Title}" TextWrapping="Wrap"/>
+                <Button Grid.Column="1" Classes="link" Content="{Binding Page, StringFormat='Open {0} →'}"
+                        Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).NavigateCommand}" CommandParameter="{Binding Page}"/>
+              </Grid>
+              <TextBlock Classes="caption" Text="{Binding Summary}"/>
+              <Expander Header="{Binding FileName, StringFormat='Read Markdown · {0}'}" HorizontalAlignment="Stretch">
+                <SelectableTextBlock Text="{Binding Text}" TextWrapping="Wrap" FontSize="13"/>
+              </Expander>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

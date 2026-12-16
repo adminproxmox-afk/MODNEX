@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Modnex.Launcher.ViewModels"
+             xmlns:contracts="using:Modnex.Launcher.Core.Contracts"
+             x:Class="Modnex.Launcher.Views.GamesView"
+             x:DataType="vm:GamesViewModel">
+  <StackPanel Spacing="14">
+    <TextBox Text="{Binding SearchText, Mode=TwoWay}" PlaceholderText="Search games…"
+             AutomationProperties.Name="Search games"/>
+    <TextBlock IsVisible="{Binding !HasMatch}" Text="No games match your search."
+               Foreground="{StaticResource Muted}"/>
+    <ItemsControl ItemsSource="{Binding VisibleGames}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:GameCardViewModel">
+          <Border Classes="card" Margin="0,0,0,12">
+            <StackPanel Spacing="14">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="{Binding Name}" FontSize="21" FontWeight="SemiBold"/>
+                  <TextBlock Text="{Binding TargetDescription}" Foreground="{StaticResource Accent}" TextWrapping="Wrap"/>
+                </StackPanel>
+                <Button Grid.Column="1" Classes="primary" Content="Create project" VerticalAlignment="Center"
+                        IsVisible="{Binding CanCreateDraft}"
+                        Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).NavigateCommand}"
+                        CommandParameter="Projects"/>
+              </Grid>
+              <Border Height="1" Background="{StaticResource Divider}"/>
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="heading" Text="Version compatibility"/>
+                <Button Grid.Column="1" Classes="link" Content="Reset versions" IsVisible="{Binding !IsDefault}"
+                        IsEnabled="{Binding !CheckCommand.IsRunning}" Command="{Binding ResetCommand}"/>
+              </Grid>
+              <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="12" IsEnabled="{Binding !CheckCommand.IsRunning}">
+                <StackPanel Spacing="5">
+                  <TextBlock Classes="caption" Text="Game version"/>
+                  <TextBox Text="{Binding GameVersion, Mode=TwoWay}" AutomationProperties.Name="Game version"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="5" IsVisible="{Binding UsesLoader}">
+                  <TextBlock Classes="caption" Text="{Binding LoaderLabel}"/>
+                  <TextBox Text="{Binding LoaderVersion, Mode=TwoWay}" AutomationProperties.Name="{Binding LoaderLabel}"/>
+                </StackPanel>
+                <Button Grid.Column="2" Content="Check compatibility" VerticalAlignment="Bottom"
+                        Command="{Binding CheckCommand}"/>
+              </Grid>
+              <TextBlock IsVisible="{Binding CheckCommand.IsRunning}" Classes="caption" Text="Checking compatibility…"/>
+              <TextBlock IsVisible="{Binding !IsDefault}" Classes="caption"
+                         Text="Comparison only. Reset versions to create a draft for the planned target."/>
+              <ItemsControl ItemsSource="{Binding Results}" IsVisible="{Binding HasResults}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="contracts:GameCapabilities">
+                    <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource Divider}" Padding="0,10">
+                      <Grid ColumnDefinitions="92,122,*" ColumnSpacing="8">
+                        <TextBlock Text="{Binding Operation}" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Support}" Foreground="{StaticResource Accent}"/>
+                        <ItemsControl Grid.Column="2" ItemsSource="{Binding Limitations}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                              <TextBlock Classes="caption" Text="{Binding}"/>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Classes="caption" Text="{Binding Source}"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <TextBlock Classes="caption" Text="Demo catalog · Only project drafts are available. No game folders are scanned."/>
+  </StackPanel>
+</UserControl>

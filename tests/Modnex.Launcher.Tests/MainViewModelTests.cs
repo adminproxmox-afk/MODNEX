@@ -8,33 +8,32 @@ namespace Modnex.Launcher.Tests;
 public sealed class MainViewModelTests
 {
     [Fact]
-    public async Task SavedProjectsLoadAndCreateAndUpdateCommandsUseProjectManager()
+    public async Task ProjectPageLoadsAndCreatesAndUpdatesSavedDrafts()
     {
-        var existing = new ModProject(Guid.NewGuid(), "First", new GameTarget("minecraft", null, null,
-            new LoaderSelection(LoaderState.Unspecified)), "initial", null, ProjectStatus.Draft,
-            DateTimeOffset.UtcNow, DateTimeOffset.UtcNow);
+        var existing = new ModProject(Guid.NewGuid(), "First", IncompleteTarget(), "initial", null,
+            ProjectStatus.Draft, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow);
         var manager = new TestProjectManager([existing]);
         var configuration = LauncherConfiguration.CreateDefault(Path.Combine(Path.GetTempPath(), "MODARA-vm-tests"));
         var viewModel = new MainViewModel(configuration, manager);
+        var page = viewModel.ProjectsPage;
 
-        await viewModel.RefreshProjectsCommand.ExecuteAsync(null);
-        Assert.Single(viewModel.Projects);
-        Assert.Equal(existing.Name, viewModel.Projects[0].Name);
-        Assert.Equal(1, viewModel.ProjectCount);
+        await page.InitialLoad;
+        Assert.Single(page.Projects);
+        Assert.Equal(existing.Name, page.Projects[0]);
+        Assert.Equal(1, page.ProjectCount);
 
-        viewModel.SelectedProject = existing;
-        viewModel.ProjectName = "Renamed";
-        viewModel.ProjectDescription = "Updated from the editor";
-        await viewModel.UpdateProjectCommand.ExecuteAsync(null);
-        Assert.Equal("Renamed", viewModel.Projects[0].Name);
-        Assert.Equal("Updated from the editor", viewModel.Projects[0].Description);
+        page.EditProjectCommand.Execute(existing.Name);
+        page.ProjectName = "Renamed";
+        page.ProjectDescription = "Updated from the editor";
+        await page.SaveProjectCommand.ExecuteAsync(null);
+        Assert.Equal("Renamed", page.Projects[0]);
+        Assert.Equal("Project changes saved.", page.ProjectStatusMessage);
 
-        viewModel.NewProjectCommand.Execute(null);
-        viewModel.ProjectName = "Second";
-        await viewModel.CreateProjectCommand.ExecuteAsync(null);
-        Assert.Equal(2, viewModel.ProjectCount);
-        Assert.Equal("Second", viewModel.Projects[0].Name);
-        Assert.Contains("saved", viewModel.ProjectStatusMessage, StringComparison.OrdinalIgnoreCase);
+        page.ProjectName = "Second";
+        await page.SaveProjectCommand.ExecuteAsync(null);
+        Assert.Equal(2, page.ProjectCount);
+        Assert.Equal("Second", page.Projects[1]);
+        Assert.Contains("saved locally", page.ProjectStatusMessage, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -42,19 +41,22 @@ public sealed class MainViewModelTests
     {
         var manager = new TestProjectManager([]);
         var configuration = LauncherConfiguration.CreateDefault(Path.Combine(Path.GetTempPath(), "MODARA-vm-tests"));
-        var viewModel = new MainViewModel(configuration, manager);
+        var page = new MainViewModel(configuration, manager).ProjectsPage;
 
-        await viewModel.RefreshProjectsCommand.ExecuteAsync(null);
-        Assert.Empty(viewModel.Projects);
-        Assert.True(viewModel.HasNoProjects);
-        Assert.Contains("No projects", viewModel.ProjectStatusMessage, StringComparison.OrdinalIgnoreCase);
+        await page.InitialLoad;
+        Assert.Empty(page.Projects);
+        Assert.True(page.HasNoProjects);
+        Assert.Contains("No projects", page.ProjectStatusMessage, StringComparison.OrdinalIgnoreCase);
 
         manager.FailReads = true;
-        await viewModel.RefreshProjectsCommand.ExecuteAsync(null);
-        Assert.True(viewModel.IsProjectLoadFailed);
-        Assert.False(viewModel.HasNoProjects);
-        Assert.Contains("could not be read", viewModel.ProjectStatusMessage, StringComparison.OrdinalIgnoreCase);
+        await page.RefreshProjectsCommand.ExecuteAsync(null);
+        Assert.True(page.IsProjectLoadFailed);
+        Assert.False(page.HasNoProjects);
+        Assert.Contains("could not be read", page.ProjectStatusMessage, StringComparison.OrdinalIgnoreCase);
     }
+
+    private static GameTarget IncompleteTarget() =>
+        new("minecraft", null, null, new LoaderSelection(LoaderState.Unspecified));
 
     private sealed class TestProjectManager(IEnumerable<ModProject> projects) : IProjectManager
     {

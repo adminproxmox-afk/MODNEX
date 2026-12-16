@@ -1,0 +1,157 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Modnex.Launcher.ViewModels"
+             x:Class="Modnex.Launcher.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.metric">
+      <Setter Property="FontSize" Value="24"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Border.metric">
+      <Setter Property="Padding" Value="18,14"/>
+    </Style>
+  </UserControl.Styles>
+  <StackPanel Spacing="16">
+    <Border CornerRadius="16" BorderBrush="#48396F" BorderThickness="1" ClipToBounds="True">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,45%">
+          <GradientStop Color="#211D37" Offset="0"/>
+          <GradientStop Color="#302451" Offset="0.58"/>
+          <GradientStop Color="#4A3485" Offset="1"/>
+        </LinearGradientBrush>
+      </Border.Background>
+      <Grid ColumnDefinitions="*,0.84*">
+        <StackPanel Margin="26,22,0,22" Spacing="8" VerticalAlignment="Center">
+          <TextBlock Text="Plan your next mod" FontSize="28" FontWeight="Bold" TextWrapping="Wrap"/>
+          <TextBlock Text="Turn a Minecraft idea into a technical brief." TextWrapping="Wrap" Foreground="#D2CCE7"/>
+          <Button Classes="primary" Content="Open AI Studio  →" Margin="0,10,0,0"
+                  Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).NavigateCommand}"
+                  CommandParameter="AI Studio"/>
+        </StackPanel>
+        <Viewbox Grid.Column="1" MaxHeight="170" IsHitTestVisible="False">
+          <Canvas Width="390" Height="170">
+            <!-- Isometric grid and floating blocks -->
+            <Path Stroke="#356F66CC" StrokeThickness="1"
+                  Data="M0,96 L148,170 M0,46 L248,170 M8,0 L348,170 M108,0 L390,141 M208,0 L390,91 M308,0 L390,41
+                        M0,95 L190,0 M0,145 L290,0 M50,170 L390,0 M150,170 L390,50 M250,170 L390,100 M350,170 L390,150"/>
+            <Path Fill="#44211454" Data="M75,123 L200,66 339,120 211,176 Z"/>
+            <Path Stroke="#9083E9" StrokeDashArray="4,5" Opacity="0.7" Data="M53,93 L199,162 343,91 198,22 Z"/>
+            <Path Fill="#9779F3" Data="M93,80 L139,57 185,80 139,103 Z"/>
+            <Path Fill="#6E50C8" Data="M93,80 L139,103 V142 L93,119 Z"/>
+            <Path Fill="#503991" Data="M139,103 L185,80 V119 L139,142 Z"/>
+            <Path Fill="#99DACF" Data="M231,67 L269,48 307,67 269,86 Z"/>
+            <Path Fill="#539BA7" Data="M231,67 L269,86 V129 L231,110 Z"/>
+            <Path Fill="#366387" Data="M269,86 L307,67 V110 L269,129 Z"/>
+            <Path Fill="#D4C4FF" Data="M143,43 L202,13 261,43 202,73 Z"/>
+            <Path Fill="#9A76F7" Data="M143,43 L202,73 V136 L143,106 Z"/>
+            <Path Fill="#6B49CD" Data="M202,73 L261,43 V106 L202,136 Z"/>
+            <Path Stroke="#E9E1FF" StrokeThickness="2" Data="M143,43 L202,73 261,43 M202,73 V136"/>
+            <Path Fill="#F6F2FF" Data="M202,25 Q203,40 236,43 Q204,44 202,61 Q200,45 168,43 Q200,40 202,25 Z"/>
+            <Path Fill="#B9A1FF" Data="M212,112 L248,94 284,112 248,130 Z"/>
+            <Path Fill="#8463E2" Data="M212,112 L248,130 V160 L212,142 Z"/>
+            <Path Fill="#583EB3" Data="M248,130 L284,112 V142 L248,160 Z"/>
+            <Path Fill="#DDD1FF" Data="M76,34 L89,27 102,34 89,41 Z M320,109 L330,104 340,109 330,114 Z"/>
+            <Path Fill="#AD8CFF" Data="M76,34 L89,41 V55 L76,48 Z M320,109 L330,114 V125 L320,120 Z"/>
+            <Path Fill="#795BDC" Data="M89,41 L102,34 V48 L89,55 Z M330,114 L340,109 V120 L330,125 Z"/>
+            <Path Stroke="#E3D6FF" StrokeThickness="2" StrokeLineCap="Round"
+                  Data="M58,73 H68 M63,68 V78 M307,27 H319 M313,21 V33 M148,151 H154 M151,148 V154"/>
+          </Canvas>
+        </Viewbox>
+      </Grid>
+    </Border>
+
+    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="16">
+      <Border Classes="card metric">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="3">
+            <TextBlock Classes="caption" Text="Session projects"/>
+            <TextBlock Classes="metric" Text="{Binding ProjectCount}"/>
+          </StackPanel>
+          <Path Grid.Column="1" Classes="icon" Stroke="{StaticResource Accent}" Data="{StaticResource FolderIcon}"/>
+        </Grid>
+      </Border>
+      <Border Grid.Column="1" Classes="card metric">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="3">
+            <TextBlock Classes="caption" Text="Demo game"/>
+            <TextBlock Classes="metric" Text="{Binding GameName}"/>
+          </StackPanel>
+          <Path Grid.Column="1" Classes="icon" Stroke="#78D7CD" Data="{StaticResource GameIcon}"/>
+        </Grid>
+      </Border>
+      <Border Grid.Column="2" Classes="card metric">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="3">
+            <TextBlock Classes="caption" Text="AI providers"/>
+            <TextBlock Classes="metric" Text="Offline"/>
+          </StackPanel>
+          <Path Grid.Column="1" Classes="icon" Stroke="{StaticResource Warning}" Data="{StaticResource AgentIcon}"/>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Grid ColumnDefinitions="1.1*,*" ColumnSpacing="16">
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="heading" Text="Recent projects"/>
+            <Button Grid.Column="1" Classes="link" Content="View all →"
+                    Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).NavigateCommand}"
+                    CommandParameter="Projects"/>
+          </Grid>
+          <TextBlock Classes="caption" IsVisible="{Binding !ProjectCount}" Text="No projects yet."/>
+          <ItemsControl ItemsSource="{Binding RecentProjects}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Margin="0,9">
+                  <Border Background="#31284B" CornerRadius="9" Padding="8">
+                    <Path Classes="icon" Data="{StaticResource CubeIcon}" Stroke="{StaticResource Accent}"/>
+                  </Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                    <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+                    <TextBlock Classes="caption" Text="Minecraft · Draft"/>
+                  </StackPanel>
+                  <TextBlock Grid.Column="2" Classes="caption" Text="Demo" VerticalAlignment="Center"/>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="1" Classes="card">
+        <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="10">
+          <TextBlock Classes="heading" Text="Quick brief"/>
+          <TextBox Grid.Row="1" Text="{Binding Studio.Prompt, Mode=TwoWay}" AcceptsReturn="True" MinHeight="106" MaxHeight="170"
+                   TextWrapping="Wrap" VerticalContentAlignment="Top" PlaceholderText="Describe your mod idea…"
+                   AutomationProperties.Name="Mod idea"/>
+          <TextBlock Grid.Row="2" Classes="caption" Foreground="#FFB2A6" Text="{Binding Studio.Error}"
+                     IsVisible="{Binding Studio.Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+          <Button Grid.Row="3" Classes="primary" Content="Generate demo brief" Command="{Binding Studio.GenerateBriefCommand}"/>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Border Classes="card" IsVisible="{Binding Studio.TaskBrief, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="heading" Text="Technical brief"/>
+        <TextBlock Text="{Binding Studio.TaskBrief}" TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
+      </StackPanel>
+    </Border>
+    <Border Classes="card" IsVisible="{Binding Settings.ShowActivity}">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="heading" Text="Recent activity"/>
+        <ItemsControl ItemsSource="{Binding Activity}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="0,4">
+                <Ellipse Width="6" Height="6" Fill="{StaticResource Accent}"/>
+                <TextBlock Grid.Column="1" Text="{Binding}" TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

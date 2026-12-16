@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Modnex.Launcher.ViewModels"
+             x:Class="Modnex.Launcher.Views.AiAgentsView"
+             x:DataType="vm:AiAgentsViewModel">
+  <StackPanel Spacing="16">
+    <Border Classes="card">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="caption" Text="Preferred provider for local briefs"/>
+          <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding Preferred.Name}"/>
+          <TextBlock Classes="caption" Text="Changing the preference updates your draft. No credentials or prompts are sent."/>
+        </StackPanel>
+        <Button Grid.Column="1" Classes="primary" Content="Open studio →" VerticalAlignment="Center"
+                Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).NavigateCommand}" CommandParameter="AI Studio"/>
+      </Grid>
+    </Border>
+    <TextBlock Classes="heading" Text="Provider availability"/>
+    <ItemsControl ItemsSource="{Binding Providers}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:ProviderOption">
+          <Border Classes="card" Margin="0,0,0,12">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+              <Path Classes="icon" Stroke="{StaticResource Accent}" Data="{StaticResource AgentIcon}" VerticalAlignment="Center"/>
+              <StackPanel Grid.Column="1" Spacing="6">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                  <TextBlock Text="Unavailable" Foreground="{StaticResource Warning}"/>
+                </StackPanel>
+                <TextBlock Classes="caption" Text="{Binding Details}"/>
+              </StackPanel>
+              <Button Grid.Column="2" Content="Use in preview" VerticalAlignment="Center"
+                      AutomationProperties.Name="{Binding Name, StringFormat='Prefer {0}'}"
+                      Command="{Binding $parent[ItemsControl].((vm:AiAgentsViewModel)DataContext).PreferCommand}"
+                      CommandParameter="{Binding}"/>
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <TextBlock Classes="caption" Text="No provider checks or agent runs have been performed."/>
+  </StackPanel>
+</UserControl>
